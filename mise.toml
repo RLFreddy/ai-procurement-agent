@@ -1,0 +1,6 @@
+# Tool versions for this project: run `mise install`.
+# Node 26 is the Active LTS line ("Lithium"); TypeScript 7 is the latest stable.
+[tools]
+node = "26.14.0"
+pnpm = "12.25.1"
+"npm:typescript" = "7.0.2"
