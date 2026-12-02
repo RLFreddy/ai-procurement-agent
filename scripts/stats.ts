@@ -1,5 +1,16 @@
 // Small statistics helpers for the eval scripts (pnpm eval, pnpm eval:matching).
 
+/** The number after `--runs` (default 1). Anything that is not a positive whole number is an error. */
+export function runsFrom(argv: string[]): number {
+  const at = argv.indexOf("--runs");
+  if (at < 0) return 1;
+  const runs = Number(argv[at + 1]);
+  if (!Number.isInteger(runs) || runs < 1) {
+    throw new Error("--runs needs a positive whole number, for example --runs 3");
+  }
+  return runs;
+}
+
 /** Wilson 95 % interval for k successes in n trials. */
 export function wilson(k: number, n: number): [number, number] {
   if (n === 0) return [0, 1];

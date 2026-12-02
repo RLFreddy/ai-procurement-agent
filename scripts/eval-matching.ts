@@ -8,7 +8,7 @@ import { matchProducts } from "../src/agent/match-products";
 import { createStructuredCall } from "../src/agent/structured-call";
 import { parseRequest } from "../src/domain/parse-inputs";
 import type { QuoteLine, Verdict } from "../src/domain/types";
-import { confusion, VERDICTS, wilson } from "./stats";
+import { confusion, runsFrom, VERDICTS, wilson } from "./stats";
 
 type Case = { id: string; item: string; text: string; expected: Verdict; why: string };
 
@@ -18,8 +18,7 @@ if (!apiKey) {
   console.error("Falta OPENROUTER_API_KEY en .env");
   process.exit(1);
 }
-const runsArg = process.argv.indexOf("--runs");
-const runs = runsArg > 0 ? Number(process.argv[runsArg + 1]) : 1;
+const runs = runsFrom(process.argv);
 const model = process.env.AI_MODEL?.trim() || "deepseek/deepseek-v4.1-flash-1017";
 const BATCH = 5; // about the size of one supplier quote
 

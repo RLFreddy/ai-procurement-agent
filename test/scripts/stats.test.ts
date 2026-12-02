@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { confusion, wilson } from "../../scripts/stats";
+import { confusion, runsFrom, wilson } from "../../scripts/stats";
 import { request } from "../agent/llm-fixtures";
 
 describe("wilson", () => {
@@ -63,4 +63,21 @@ describe("matching eval cases", () => {
     expect(new Set(cases.map((c) => c.expected)).size).toBe(3);
     expect(new Set(cases.map((c) => c.item)).size).toBe(request.length);
   });
+});
+
+describe("runsFrom", () => {
+  it("defaults to one run", () => {
+    expect(runsFrom(["node", "script"])).toBe(1);
+  });
+
+  it("reads the number after --runs", () => {
+    expect(runsFrom(["node", "script", "--runs", "3"])).toBe(3);
+  });
+
+  it.each([[["--runs"]], [["--runs", "abc"]], [["--runs", "0"]], [["--runs", "2.5"]]])(
+    "rejects %j instead of running zero times",
+    (args) => {
+      expect(() => runsFrom(["node", "script", ...args])).toThrow(/--runs/);
+    },
+  );
 });

@@ -6,7 +6,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { type AnalysisResult, runAnalysis } from "../src/agent/run-analysis";
 import { createStructuredCall, type StructuredCall } from "../src/agent/structured-call";
 import { formatPen } from "../src/domain/money";
-import { wilson } from "./stats";
+import { runsFrom, wilson } from "./stats";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
 const apiKey = process.env.OPENROUTER_API_KEY?.trim();
@@ -14,8 +14,7 @@ if (!apiKey) {
   console.error("Falta OPENROUTER_API_KEY en .env");
   process.exit(1);
 }
-const runsArg = process.argv.indexOf("--runs");
-const runs = runsArg > 0 ? Number(process.argv[runsArg + 1]) : 1;
+const runs = runsFrom(process.argv);
 const write = runs === 1 && !process.argv.includes("--no-write");
 const model = process.env.AI_MODEL?.trim() || "deepseek/deepseek-v4.1-flash-1017";
 const GOLDEN = "B:254880 C:202842";
