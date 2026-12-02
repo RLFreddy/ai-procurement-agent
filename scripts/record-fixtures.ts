@@ -6,6 +6,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { type AnalysisResult, runAnalysis } from "../src/agent/run-analysis";
 import { createStructuredCall, type StructuredCall } from "../src/agent/structured-call";
 import { formatPen } from "../src/domain/money";
+import { wilson } from "./stats";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
 const apiKey = process.env.OPENROUTER_API_KEY?.trim();
@@ -59,15 +60,6 @@ function lineViews(r: AnalysisResult): Map<string, string> {
       `${l.price}/${l.packSize} ${l.baseUnit} stock ${l.stockPacks ?? "?"} → ${verdicts.get(l.lineId) ?? "unmatched"}`,
     ]),
   );
-}
-
-/** Wilson 95 % interval for k successes in n runs. */
-function wilson(k: number, n: number): [number, number] {
-  const z = 1.96;
-  const p = k / n;
-  const center = (p + (z * z) / (2 * n)) / (1 + (z * z) / n);
-  const half = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / (1 + (z * z) / n);
-  return [Math.max(0, center - half), Math.min(1, center + half)];
 }
 
 const results: Run[] = [];

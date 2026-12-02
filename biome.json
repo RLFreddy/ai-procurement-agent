@@ -12,6 +12,7 @@
       "!src/components/ui",
       "test/**",
       "scripts/**",
+      "evals/**",
       ".github/**",
       "*.ts",
       "*.json",
