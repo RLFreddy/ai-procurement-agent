@@ -62,7 +62,10 @@ async function LatestRun() {
         <Proposal plans={result.plans} explanations={result.explanations} />
       </Section>
 
-      <Section title={strings.orders.title} description={strings.orders.description}>
+      <Section
+        title={strings.orders.title(latest.orders.length)}
+        description={strings.orders.description}
+      >
         {latest.orders.length === 0 ? (
           <p className="text-sm text-muted-foreground">{strings.orders.none}</p>
         ) : (

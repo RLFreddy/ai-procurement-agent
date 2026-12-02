@@ -56,7 +56,7 @@ export const strings = {
     itemTotal: "Costo sin IGV",
   },
   orders: {
-    title: "3. Órdenes de compra",
+    title: (count: number) => `3. Órdenes de compra (${count})`,
     description:
       "Una orden por proveedor. El IGV (18 %) se calcula una vez sobre el subtotal de cada orden.",
     none: "No hay órdenes: ninguna oferta válida cubre lo pedido.",
