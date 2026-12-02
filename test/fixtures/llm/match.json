@@ -1,0 +1,88 @@
+{
+  "matches": [
+    {
+      "lineId": "A-0",
+      "requestItemId": "SOL-001",
+      "verdict": "accept",
+      "reason": "Papel A4 75 g, paquete de 500 hojas."
+    },
+    {
+      "lineId": "A-1",
+      "requestItemId": "SOL-001",
+      "verdict": "reject",
+      "reason": "Es de 70 g; se pide 75 g/m²."
+    },
+    {
+      "lineId": "A-2",
+      "requestItemId": "SOL-002",
+      "verdict": "doubtful",
+      "reason": "No indica que sea para pizarra ni borrable en seco."
+    },
+    {
+      "lineId": "A-3",
+      "requestItemId": "SOL-003",
+      "verdict": "accept",
+      "reason": "Archivador de palanca, lomo ancho, oficio."
+    },
+    {
+      "lineId": "A-4",
+      "requestItemId": "SOL-004",
+      "verdict": "accept",
+      "reason": "Detergente industrial en polvo."
+    },
+    {
+      "lineId": "B-0",
+      "requestItemId": "SOL-001",
+      "verdict": "accept",
+      "reason": "Papel bond A4 75 g/m², 500 hojas."
+    },
+    {
+      "lineId": "B-1",
+      "requestItemId": "SOL-002",
+      "verdict": "accept",
+      "reason": "Plumón para pizarra acrílica, punta gruesa, surtido."
+    },
+    {
+      "lineId": "B-2",
+      "requestItemId": "SOL-002",
+      "verdict": "reject",
+      "reason": "Es permanente; se pide borrable en seco."
+    },
+    {
+      "lineId": "B-3",
+      "requestItemId": "SOL-003",
+      "verdict": "accept",
+      "reason": "Archivador de palanca oficio, lomo ancho."
+    },
+    {
+      "lineId": "B-4",
+      "requestItemId": "SOL-004",
+      "verdict": "accept",
+      "reason": "Detergente industrial en polvo."
+    },
+    {
+      "lineId": "C-0",
+      "requestItemId": "SOL-001",
+      "verdict": "accept",
+      "reason": "Papel bond A4 75 g, paquetes de 500 hojas."
+    },
+    {
+      "lineId": "C-1",
+      "requestItemId": "SOL-002",
+      "verdict": "doubtful",
+      "reason": "No indica que sea para pizarra ni borrable en seco."
+    },
+    {
+      "lineId": "C-2",
+      "requestItemId": "SOL-003",
+      "verdict": "accept",
+      "reason": "Archivador de palanca oficio, lomo ancho."
+    },
+    {
+      "lineId": "C-3",
+      "requestItemId": "SOL-004",
+      "verdict": "accept",
+      "reason": "Detergente industrial en polvo."
+    }
+  ]
+}

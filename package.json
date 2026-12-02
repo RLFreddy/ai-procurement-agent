@@ -12,10 +12,14 @@
     "format": "biome check --write .",
     "typecheck": "next typegen && tsc --noEmit",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "tsx scripts/db-migrate.ts"
+    "db:migrate": "tsx scripts/db-migrate.ts",
+    "record-fixtures": "tsx --conditions=react-server scripts/record-fixtures.ts",
+    "eval": "tsx --conditions=react-server scripts/record-fixtures.ts --no-write"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",
+    "@openrouter/ai-sdk-provider": "3.1.0",
+    "ai": "7.0.187",
     "class-variance-authority": "0.7.1",
     "cn": "0.5.2",
     "drizzle-orm": "0.45.4",

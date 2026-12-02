@@ -1,0 +1,64 @@
+{
+  "lines": [
+    {
+      "supplierSku": "PA-101",
+      "minOrderPacks": 1,
+      "requestItemId": "SOL-001",
+      "description": "Papel A4 75gr resma 500 hojas",
+      "packSize": 1,
+      "baseUnit": "paquete",
+      "price": 15.5,
+      "includesIgv": false,
+      "stockPacks": 500,
+      "sourceText": "PA-101,Papel A4 75gr resma 500 hojas,resma,15.50,500"
+    },
+    {
+      "supplierSku": "PA-102",
+      "minOrderPacks": 1,
+      "requestItemId": "SOL-001",
+      "description": "Papel A4 70gr resma 500 hojas",
+      "packSize": 1,
+      "baseUnit": "paquete",
+      "price": 13.9,
+      "includesIgv": false,
+      "stockPacks": 800,
+      "sourceText": "PA-102,Papel A4 70gr resma 500 hojas,resma,13.90,800"
+    },
+    {
+      "supplierSku": "PA-205",
+      "minOrderPacks": 1,
+      "requestItemId": "SOL-002",
+      "description": "Marcador acrílico punta gruesa caja x12 surtido",
+      "packSize": 12,
+      "baseUnit": "unidad",
+      "price": 30,
+      "includesIgv": false,
+      "stockPacks": 40,
+      "sourceText": "PA-205,Marcador acrílico punta gruesa caja x12 surtido,caja x 12,30.00,40"
+    },
+    {
+      "supplierSku": "PA-310",
+      "minOrderPacks": 1,
+      "requestItemId": "SOL-003",
+      "description": "Archivador palanca lomo ancho oficio",
+      "packSize": 1,
+      "baseUnit": "unidad",
+      "price": 7.8,
+      "includesIgv": false,
+      "stockPacks": 300,
+      "sourceText": "PA-310,Archivador palanca lomo ancho oficio,unidad,7.80,300"
+    },
+    {
+      "supplierSku": "PA-420",
+      "minOrderPacks": 1,
+      "requestItemId": "SOL-004",
+      "description": "Detergente industrial polvo bolsa 15 kg",
+      "packSize": 15,
+      "baseUnit": "kg",
+      "price": 66,
+      "includesIgv": false,
+      "stockPacks": 20,
+      "sourceText": "PA-420,Detergente industrial polvo bolsa 15 kg,bolsa de 15 kg,66.00,20"
+    }
+  ]
+}

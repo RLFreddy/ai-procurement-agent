@@ -1,0 +1,52 @@
+{
+  "lines": [
+    {
+      "supplierSku": null,
+      "minOrderPacks": 1,
+      "requestItemId": "SOL-001",
+      "description": "Papel bond A4 75 g, caja de 10 paquetes de 500 hojas (solo caja cerrada)",
+      "packSize": 10,
+      "baseUnit": "paquete",
+      "price": 152,
+      "includesIgv": false,
+      "stockPacks": null,
+      "sourceText": "Papel bond A4 75 g: S/ 152.00 la caja de 10 paquetes (500 hojas cada paquete). Solo vendemos por caja cerrada."
+    },
+    {
+      "supplierSku": null,
+      "minOrderPacks": 1,
+      "requestItemId": "SOL-002",
+      "description": "Plumones acrílicos punta gruesa, colores surtidos, docena",
+      "packSize": 12,
+      "baseUnit": "unidad",
+      "price": 22.8,
+      "includesIgv": false,
+      "stockPacks": null,
+      "sourceText": "Plumones acrílicos punta gruesa, colores surtidos: S/ 22.80 la docena."
+    },
+    {
+      "supplierSku": null,
+      "minOrderPacks": 1,
+      "requestItemId": "SOL-003",
+      "description": "Archivadores de palanca oficio lomo ancho",
+      "packSize": 1,
+      "baseUnit": "unidad",
+      "price": 7.2,
+      "includesIgv": false,
+      "stockPacks": 40,
+      "sourceText": "Archivadores de palanca oficio lomo ancho: S/ 7.20 c/u. Ojo: solo nos quedan 40 unidades."
+    },
+    {
+      "supplierSku": null,
+      "minOrderPacks": 1,
+      "requestItemId": "SOL-004",
+      "description": "Detergente industrial en polvo, por kilo",
+      "packSize": 1,
+      "baseUnit": "kg",
+      "price": 4.3,
+      "includesIgv": false,
+      "stockPacks": null,
+      "sourceText": "Detergente industrial en polvo: S/ 4.30 el kilo, se vende por kilo."
+    }
+  ]
+}
