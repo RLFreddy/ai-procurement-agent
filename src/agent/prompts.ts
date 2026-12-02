@@ -6,7 +6,7 @@ import { glossaryFor } from "./glossary";
 import type { Segment } from "./segments";
 
 /** Bump when a prompt or schema changes; it is part of the cache key and saved with each run. */
-export const PROMPT_VERSION = "2026-12-02.1";
+export const PROMPT_VERSION = "2026-12-02.2";
 
 // Schemas sent to the model. Ids are enums built from the input, so the model can only name
 // lines and items that exist. No numeric limits here: strict JSON schema support varies by
@@ -118,6 +118,7 @@ For each offer line, return:
    - match: the offer states it, or it is true by definition for that kind of product (see the glossary).
    - contradicts: the offer states something incompatible (for example, a different weight or a different kind of product).
    - not_stated: the offer does not say it.
+When a glossary note says an attribute is true by definition for the kind of product the offer names, its status is match and its evidence is the words that name that kind of product.
 The first attribute of each item is the kind of product, and a synonym is a match. Every qualifier in that name (for example "industrial" or "para pizarra acrílica") must be stated too: a generic name without it is not_stated, and an incompatible qualifier (for example "doméstico" against "industrial") contradicts it.
 A number in an attribute (weight, size, count) must be the same number; a different number contradicts it unless the request gives a range.
 Judge only what is written in the offer; do not assume anything else. Ignore price, stock and delivery.
