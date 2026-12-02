@@ -88,19 +88,14 @@ pnpm test        # 104 tests: domain, agent (recorded LLM answers), database, ac
 pnpm lint        # Biome
 pnpm typecheck
 pnpm build
-pnpm eval        # optional: calls the real model and checks the totals above (needs a key)
-pnpm eval --runs 10   # repeats it; reports how often it is right, what changed, tokens per run
-pnpm eval:matching --runs 3   # optional: the equivalence judge alone on 31 single-change offers
+pnpm eval        # optional: runs the real model and checks the totals above (needs a key)
+pnpm eval:matching   # optional: tests the equivalence judge on 31 single-change offers
 ```
 
 Tests never call the LLM. Database tests run against a real Postgres (embedded locally, a service
 container in CI) in a separate `procurement_test` database. They prove that two concurrent
 approvals of the same order end with exactly one success, and that approvals cannot be updated or
 deleted.
-
-`pnpm record-fixtures` runs the real model and rewrites the recorded answers in
-`test/fixtures/llm/`; it fails unless the totals match the table above. On 2026-12-01 the real
-model gave the golden totals in 25 of 25 runs, about 10 s and 8,000 tokens per run.
 
 ## Project layout
 
@@ -115,7 +110,7 @@ src/ui/          Spanish UI strings
 drizzle/         SQL migrations (including the approvals immutability trigger)
 scripts/         dev wrapper, migrations, fixture recording, demo seed
 test/            Vitest tests and fixtures
-docs/            design, plan and AI-usage log
+docs/            AI-usage log
 ```
 
 ## Stack

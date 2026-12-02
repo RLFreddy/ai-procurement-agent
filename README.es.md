@@ -90,20 +90,14 @@ pnpm test        # 104 pruebas: dominio, agente (respuestas grabadas del LLM), b
 pnpm lint        # Biome
 pnpm typecheck
 pnpm build
-pnpm eval        # opcional: llama al modelo real y comprueba los totales de arriba (requiere clave)
-pnpm eval --runs 10   # lo repite; muestra cuántas veces acierta, qué cambió y los tokens por corrida
-pnpm eval:matching --runs 3   # opcional: solo el juez de equivalencia, con 31 ofertas que cambian un detalle
+pnpm eval        # opcional: corre el modelo real y comprueba los totales de arriba (requiere clave)
+pnpm eval:matching   # opcional: prueba al juez de equivalencia con 31 ofertas que cambian un detalle
 ```
 
 Las pruebas nunca llaman al LLM. Las de base de datos corren contra un Postgres real (embebido en
 local, un contenedor de servicio en CI) en una base aparte, `procurement_test`. Demuestran que dos
 aprobaciones simultáneas de la misma orden terminan con exactamente un éxito, y que las aprobaciones
 no se pueden modificar ni borrar.
-
-`pnpm record-fixtures` ejecuta el modelo real y reescribe las respuestas grabadas en
-`test/fixtures/llm/`; falla si los totales no coinciden con la tabla de arriba. El 2026-12-01 el
-modelo real dio los totales correctos en 25 de 25 corridas, con unos 10 s y 8 000 tokens por
-corrida.
 
 ## Estructura del proyecto
 
@@ -118,7 +112,7 @@ src/ui/          textos de la interfaz en español
 drizzle/         migraciones SQL (incluido el trigger que hace inmutables las aprobaciones)
 scripts/         arranque de desarrollo, migraciones, grabación de fixtures, datos de demo
 test/            pruebas de Vitest y fixtures
-docs/            diseño, plan y registro de uso de IA (en inglés)
+docs/            registro de uso de IA (en inglés)
 ```
 
 ## Stack
