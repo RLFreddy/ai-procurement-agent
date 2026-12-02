@@ -22,16 +22,26 @@ export const strings = {
     loading: "Cargando el último análisis…",
     warningsTitle: "Avisos al leer las cotizaciones",
   },
+  upload: {
+    drop: "Arrastra aquí archivos .csv o .txt, o",
+    choose: "elige archivos",
+    hint: "Si no cargas nada, se analizan los archivos de ejemplo de data/. Un archivo cargado reemplaza al del mismo nombre o agrega un proveedor (cotizacion_proveedor_<CÓDIGO>.csv o .txt).",
+    ready: "Archivos cargados para el próximo análisis",
+    remove: (name: string) => `Quitar ${name}`,
+    size: (bytes: number) => `${(bytes / 1000).toFixed(1)} KB`,
+  },
   inputs: {
     title: "1. Archivos leídos",
     description:
-      "Los archivos de data/ que entraron al análisis. Cada proveedor de la lista aporta su cotización.",
+      "Los archivos que entraron al análisis: los cargados y, para el resto, los de ejemplo de data/.",
     kind: (kind: "request" | "suppliers" | "quote", supplierName?: string) => {
       if (kind === "request") return "Solicitud de compra";
       if (kind === "suppliers") return "Lista de proveedores";
       return `Cotización de ${supplierName ?? "proveedor"}`;
     },
     lines: (n: number) => (n === 1 ? "1 línea" : `${n} líneas`),
+    uploaded: "Cargado",
+    sample: "De ejemplo",
     show: "Ver contenido",
   },
   offers: {

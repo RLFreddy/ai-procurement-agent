@@ -1,4 +1,5 @@
 import type { InputFile } from "@/agent/run-analysis";
+import { Badge } from "@/components/ui/badge";
 import type { Supplier } from "@/domain/types";
 import { strings } from "@/ui/strings";
 
@@ -10,8 +11,11 @@ export function InputFiles({ inputs, suppliers }: { inputs: InputFile[]; supplie
       {inputs.map((file) => (
         <li key={file.name} className="px-4 py-3">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-            <span className="font-medium">
+            <span className="flex items-center gap-2 font-medium">
               {s.kind(file.kind, suppliers.find((x) => x.id === file.supplierId)?.name)}
+              <Badge variant={file.uploaded ? "default" : "outline"}>
+                {file.uploaded ? s.uploaded : s.sample}
+              </Badge>
             </span>
             <span className="font-mono text-xs text-muted-foreground">
               {file.name} · {s.lines(file.text.trim().split(/\r?\n/).length)}

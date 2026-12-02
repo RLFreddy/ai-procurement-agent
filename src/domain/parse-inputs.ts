@@ -2,15 +2,21 @@ import Papa from "papaparse";
 import { z } from "zod";
 import { type RequestItem, type Supplier, SupplierIdSchema, UnitSchema } from "./types";
 
-function readRows(csv: string): Record<string, string>[] {
+/** Rows of a CSV with a header. `file` names it in errors; every listed column must be there. */
+function readRows(csv: string, file: string, columns: string[]): Record<string, string>[] {
   const result = Papa.parse<Record<string, string>>(csv.trim(), {
     header: true,
     skipEmptyLines: true,
     transform: (value) => value.trim(),
   });
-  if (result.errors.length > 0) {
-    throw new Error(`CSV inválido: ${result.errors[0].message}`);
+  const missing = columns.filter((column) => !result.meta.fields?.includes(column));
+  if (missing.length > 0) {
+    throw new Error(`${file}: faltan las columnas ${missing.join(", ")}.`);
   }
+  if (result.errors.length > 0) {
+    throw new Error(`${file}: CSV inválido: ${result.errors[0].message}`);
+  }
+  if (result.data.length === 0) throw new Error(`${file}: no tiene filas.`);
   return result.data;
 }
 
@@ -23,7 +29,8 @@ const RequestRowSchema = z.object({
 });
 
 export function parseRequest(csv: string): RequestItem[] {
-  return readRows(csv).map((row, index) => {
+  const rows = readRows(csv, "Solicitud de compra", Object.keys(RequestRowSchema.shape));
+  return rows.map((row, index) => {
     const parsed = RequestRowSchema.safeParse(row);
     if (!parsed.success) {
       const name = row.codigo || `fila ${index + 2}`;
@@ -51,7 +58,8 @@ const SupplierRowSchema = z.object({
 
 export function parseSuppliers(csv: string): Supplier[] {
   const seen = new Set<string>();
-  return readRows(csv).map((row, index) => {
+  const rows = readRows(csv, "Proveedores", Object.keys(SupplierRowSchema.shape));
+  return rows.map((row, index) => {
     if (seen.has(row.id)) throw new Error(`Proveedores, ${row.id}: código repetido.`);
     seen.add(row.id);
     const parsed = SupplierRowSchema.safeParse(row);

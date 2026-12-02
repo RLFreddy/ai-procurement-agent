@@ -5,7 +5,7 @@ import { InputFiles } from "@/components/input-files";
 import { OffersTable } from "@/components/offers-table";
 import { OrderCard } from "@/components/order-card";
 import { Proposal } from "@/components/proposal";
-import { RunButton } from "@/components/run-button";
+import { RunPanel } from "@/components/run-panel";
 import { db } from "@/db/client";
 import { getLatestRun } from "@/db/queries";
 import { formatDateTime, strings } from "@/ui/strings";
@@ -93,13 +93,11 @@ async function LatestRun() {
 export default function Home() {
   return (
     <main className="mx-auto w-full max-w-6xl space-y-8 p-4 sm:p-8">
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div className="max-w-2xl">
-          <h1 className="text-2xl font-semibold">{strings.appTitle}</h1>
-          <p className="text-sm text-muted-foreground">{strings.appSubtitle}</p>
-        </div>
-        <RunButton />
+      <header className="max-w-2xl">
+        <h1 className="text-2xl font-semibold">{strings.appTitle}</h1>
+        <p className="text-sm text-muted-foreground">{strings.appSubtitle}</p>
       </header>
+      <RunPanel />
       <Suspense fallback={<p className="text-sm text-muted-foreground">{strings.run.loading}</p>}>
         <LatestRun />
       </Suspense>

@@ -2,6 +2,7 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { quoteSupplier, REQUEST_FILE, SUPPLIERS_FILE } from "@/domain/input-files";
 import type { ItemPlan } from "@/domain/optimize";
 import type { PurchaseOrder } from "@/domain/orders";
 import { parseRequest, parseSuppliers } from "@/domain/parse-inputs";
@@ -12,11 +13,6 @@ import { extractQuote } from "./extract-quote";
 import { matchProducts } from "./match-products";
 import { createStructuredCall, type LlmCache, type StructuredCall } from "./structured-call";
 
-export const REQUEST_FILE = "solicitud_compra.csv";
-export const SUPPLIERS_FILE = "proveedores.csv";
-/** A supplier's quote is the file named after its code: cotizacion_proveedor_<code>.csv or .txt. */
-const QUOTE_FILE = /^cotizacion_proveedor_([A-Z0-9]+)\.(csv|txt)$/;
-
 /** One input file as it was read, kept with the result so the UI can show what was analysed. */
 export type InputFile = {
   kind: "request" | "suppliers" | "quote";
@@ -24,6 +20,8 @@ export type InputFile = {
   text: string;
   /** Only for quotes. */
   supplierId: string | null;
+  /** True when the file was uploaded for this run instead of read from data/. */
+  uploaded?: boolean;
 };
 
 export type AnalysisResult = {
@@ -47,6 +45,14 @@ export type AnalysisDeps = {
   readData: (file: string) => Promise<string>;
 };
 
+/** An input file that cannot be used. Its message is in Spanish and safe to show to the user. */
+export class InputFileError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "InputFileError";
+  }
+}
+
 const DATA_DIR = path.join(process.cwd(), "data");
 
 export class MissingApiKeyError extends Error {
@@ -56,10 +62,14 @@ export class MissingApiKeyError extends Error {
   }
 }
 
-/** Real dependencies: OpenRouter (with optional cache) and the files in data/. */
+/**
+ * Real dependencies: OpenRouter (with optional cache) and the files in data/. An uploaded file
+ * replaces the one in data/ with the same name, or adds a new one; nothing is written to disk.
+ */
 export function loadAnalysisDeps(
   config: Pick<Env, "OPENROUTER_API_KEY" | "AI_MODEL">,
   cache?: LlmCache,
+  uploads: Map<string, string> = new Map(),
 ): AnalysisDeps {
   if (!config.OPENROUTER_API_KEY) throw new MissingApiKeyError();
   return {
@@ -68,8 +78,8 @@ export function loadAnalysisDeps(
       model: config.AI_MODEL,
       cache,
     }),
-    listData: () => readdir(DATA_DIR),
-    readData: (file) => readFile(path.join(DATA_DIR, file), "utf8"),
+    listData: async () => [...new Set([...(await readdir(DATA_DIR)), ...uploads.keys()])],
+    readData: async (file) => uploads.get(file) ?? readFile(path.join(DATA_DIR, file), "utf8"),
   };
 }
 
@@ -80,14 +90,20 @@ export async function runAnalysis(deps: AnalysisDeps): Promise<AnalysisResult> {
     deps.readData(SUPPLIERS_FILE),
     deps.listData(),
   ]);
-  const request = parseRequest(requestCsv);
-  const suppliers = parseSuppliers(suppliersCsv);
+  let request: RequestItem[];
+  let suppliers: Supplier[];
+  try {
+    request = parseRequest(requestCsv);
+    suppliers = parseSuppliers(suppliersCsv);
+  } catch (error) {
+    throw new InputFileError((error as Error).message);
+  }
 
   // Suppliers come from proveedores.csv; each one's quote is found by its file name.
   const warnings: string[] = [];
   const quoteFiles = new Map<string, string>();
   for (const file of [...files].sort()) {
-    const supplierId = QUOTE_FILE.exec(file)?.[1];
+    const supplierId = quoteSupplier(file);
     if (!supplierId) continue;
     if (!suppliers.some((s) => s.id === supplierId)) {
       warnings.push(

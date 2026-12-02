@@ -44,8 +44,10 @@ _Read in English: [DECISIONS.md](DECISIONS.md)_
 
 ## Limitaciones
 
-- Sin login: quien aprueba escribe su nombre.
-- Los archivos se leen de `data/` (una cotización por proveedor de la lista); no hay carga web.
+- Sin login: quien aprueba escribe su nombre, y cualquiera que abra la página puede ejecutar un
+  análisis.
+- La carga acepta solo archivos `.csv` y `.txt` con nombres conocidos (no PDF, Excel ni imágenes)
+  y no los guarda: al recargar la página se vuelve a los archivos de ejemplo.
 - El juez ve una línea de la cotización a la vez, sin la cabecera del CSV ni las líneas vecinas.
 - El modelo aún puede equivocarse al juzgar la equivalencia. Por eso las ofertas dudosas no se
   compran y cada orden espera a una persona.

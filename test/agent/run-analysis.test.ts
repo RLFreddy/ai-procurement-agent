@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { loadAnalysisDeps, MissingApiKeyError, runAnalysis } from "@/agent/run-analysis";
+import {
+  InputFileError,
+  loadAnalysisDeps,
+  MissingApiKeyError,
+  runAnalysis,
+} from "@/agent/run-analysis";
 import { fixtureCall, readData, readFixture } from "./llm-fixtures";
 
 const recorded = {
@@ -145,6 +150,14 @@ describe("runAnalysis with other suppliers", () => {
     expect(result.orders.map((o) => o.supplier.id)).toEqual(["B", "C"]);
   });
 
+  it("explains which input file is wrong instead of failing without a reason", async () => {
+    const broken = runAnalysis(
+      deps(recorded, { "proveedores.csv": "id,razon_social\nA,Solo dos columnas\n" }),
+    );
+    await expect(broken).rejects.toBeInstanceOf(InputFileError);
+    await expect(broken).rejects.toThrow("Proveedores: faltan las columnas contacto");
+  });
+
   it("records the files it read, to show them next to the result", async () => {
     const result = await runAnalysis(deps());
     expect(result.inputs.map((f) => [f.kind, f.name, f.supplierId])).toEqual([
@@ -171,5 +184,19 @@ describe("loadAnalysisDeps", () => {
   it("builds deps when the key is present", () => {
     const loaded = loadAnalysisDeps({ OPENROUTER_API_KEY: "k", AI_MODEL: "m" });
     expect(typeof loaded.call).toBe("function");
+  });
+
+  it("reads an uploaded file instead of the sample with the same name, and lists new ones", async () => {
+    const uploads = new Map([
+      ["proveedores.csv", "uploaded suppliers"],
+      ["cotizacion_proveedor_D.txt", "uploaded quote"],
+    ]);
+    const loaded = loadAnalysisDeps({ OPENROUTER_API_KEY: "k", AI_MODEL: "m" }, undefined, uploads);
+    expect(await loaded.readData("proveedores.csv")).toBe("uploaded suppliers");
+    expect(await loaded.readData("cotizacion_proveedor_D.txt")).toBe("uploaded quote");
+    expect(await loaded.readData("solicitud_compra.csv")).toContain("SOL-001");
+    const files = await loaded.listData();
+    expect(files).toContain("cotizacion_proveedor_D.txt");
+    expect(files.filter((f) => f === "proveedores.csv")).toHaveLength(1);
   });
 });

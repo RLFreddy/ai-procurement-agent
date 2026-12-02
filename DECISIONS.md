@@ -42,8 +42,9 @@ _Leer en español: [DECISIONS.es.md](DECISIONS.es.md)_
 
 ## Limitations
 
-- No login: the approver types a name.
-- Input files are read from `data/` (one quote per supplier in the list); there is no web upload.
+- No login: the approver types a name, and anyone who opens the page can run an analysis.
+- Uploads take only `.csv` and `.txt` files with known names (no PDF, Excel or images) and are
+  not saved: reloading the page goes back to the sample files.
 - The judge sees one quote line at a time, without the CSV header or nearby lines.
 - The model can still misjudge equivalence. That is why doubtful offers are not bought and every
   order waits for a person.

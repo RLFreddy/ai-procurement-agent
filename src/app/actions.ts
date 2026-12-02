@@ -2,9 +2,15 @@
 
 import { refresh } from "next/cache";
 import { PROMPT_VERSION } from "@/agent/prompts";
-import { loadAnalysisDeps, MissingApiKeyError, runAnalysis } from "@/agent/run-analysis";
+import {
+  InputFileError,
+  loadAnalysisDeps,
+  MissingApiKeyError,
+  runAnalysis,
+} from "@/agent/run-analysis";
 import { db } from "@/db/client";
 import { decideOrder, getCached, putCached, saveRun } from "@/db/queries";
+import { MAX_UPLOADS, readUploads } from "@/domain/input-files";
 import { env } from "@/env";
 import { strings } from "@/ui/strings";
 import { DecideOrderSchema } from "./action-schemas";
@@ -14,13 +20,25 @@ export type ActionResult = { ok: true } | { ok: false; error: string };
 // No login in this prototype (see DECISIONS): anyone who can open the page can decide.
 // Inputs are still validated here because server actions are reachable by direct POST.
 
-export async function runAnalysisAction(): Promise<ActionResult> {
+export async function runAnalysisAction(formData?: FormData): Promise<ActionResult> {
   try {
-    const deps = loadAnalysisDeps(env, {
-      get: (key) => getCached(db, key),
-      put: (key, value) => putCached(db, key, value),
-    });
-    const { inputHash, orders, ...result } = await runAnalysis(deps);
+    // Uploaded files are untrusted input: checked here, kept in memory, never written to disk.
+    const sent = (formData?.getAll("files") ?? []).filter((f) => f instanceof File);
+    const uploads = readUploads(
+      await Promise.all(
+        sent
+          .slice(0, MAX_UPLOADS + 1)
+          .map(async (f) => ({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) })),
+      ),
+    );
+    if (!uploads.ok) return { ok: false, error: uploads.error };
+
+    const deps = loadAnalysisDeps(
+      env,
+      { get: (key) => getCached(db, key), put: (key, value) => putCached(db, key, value) },
+      uploads.files,
+    );
+    const { inputHash, orders, inputs, ...result } = await runAnalysis(deps);
     await saveRun(
       db,
       {
@@ -28,14 +46,19 @@ export async function runAnalysisAction(): Promise<ActionResult> {
         model: env.AI_MODEL,
         promptVersion: PROMPT_VERSION,
         status: "completed",
-        result,
+        result: {
+          ...result,
+          inputs: inputs.map((file) => ({ ...file, uploaded: uploads.files.has(file.name) })),
+        },
       },
       orders,
     );
     refresh();
     return { ok: true };
   } catch (error) {
-    if (error instanceof MissingApiKeyError) return { ok: false, error: error.message };
+    if (error instanceof MissingApiKeyError || error instanceof InputFileError) {
+      return { ok: false, error: error.message };
+    }
     console.error("Analysis failed:", error);
     return { ok: false, error: strings.errors.analysisFailed };
   }

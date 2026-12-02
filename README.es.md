@@ -43,17 +43,20 @@ cp .env.example .env      # luego pega una clave de OpenRouter en OPENROUTER_API
 pnpm dev                  # migra la base de datos y sirve http://localhost:3000
 ```
 
-Pulsa **Ejecutar análisis**. La primera ejecución llama al modelo; las siguientes con los mismos
-archivos reutilizan las respuestas guardadas. Luego, en cada orden, pulsa **Aprobar** o
-**Rechazar** y escribe tu nombre.
+Pulsa **Ejecutar análisis** para analizar los archivos de ejemplo de `data/`. La primera ejecución
+llama al modelo; las siguientes con los mismos archivos reutilizan las respuestas guardadas. Luego,
+en cada orden, pulsa **Aprobar** o **Rechazar** y escribe tu nombre.
 
 ¿Sin clave? `pnpm seed:demo` guarda una ejecución hecha con las respuestas grabadas del modelo en
 `test/fixtures/llm/`, para ver el flujo completo sin llamar al modelo.
 
 Si el puerto 3000 está ocupado: `pnpm dev --port 3100`.
 
-Para agregar un proveedor, añade una fila a `data/proveedores.csv` y su cotización como
-`data/cotizacion_proveedor_<código>.csv` o `.txt` (en cualquier formato). Sin cambiar código.
+Para analizar otros archivos, arrastra archivos `.csv` o `.txt` a la página antes de ejecutar. Un
+archivo reemplaza al de ejemplo con el mismo nombre. Para agregar un proveedor, carga su cotización
+como `cotizacion_proveedor_<CÓDIGO>.csv` o `.txt` (en cualquier formato) y un `proveedores.csv` que
+lo incluya. Los archivos cargados se comprueban (nombre, tamaño, solo texto) y no se guardan; no
+hace falta cambiar código.
 
 ## Resultado esperado
 
@@ -89,7 +92,7 @@ No se compran, a propósito:
 ## Pruebas y verificaciones
 
 ```bash
-pnpm test        # 130 pruebas: dominio, agente (respuestas grabadas del LLM), base de datos, acciones
+pnpm test        # 149 pruebas: dominio, agente (respuestas grabadas del LLM), base de datos, acciones
 pnpm lint        # Biome
 pnpm typecheck
 pnpm build

@@ -42,8 +42,8 @@ cp .env.example .env      # then paste an OpenRouter key into OPENROUTER_API_KEY
 pnpm dev                  # migrates the database, then serves http://localhost:3000
 ```
 
-Press **Ejecutar análisis**. The first run calls the model; repeated runs on the same files reuse
-the cached answers. Then, on each order, press **Aprobar** or **Rechazar** and type your name.
+Press **Ejecutar análisis** to analyse the sample files in `data/`. The first run calls the model;
+repeated runs on the same files reuse the cached answers. Then, on each order, press **Aprobar** or **Rechazar** and type your name.
 The UI is in Spanish, like the sample data.
 
 No key? `pnpm seed:demo` stores a run built from the recorded model answers in
@@ -51,8 +51,10 @@ No key? `pnpm seed:demo` stores a run built from the recorded model answers in
 
 If port 3000 is busy: `pnpm dev --port 3100`.
 
-To add a supplier, add a row to `data/proveedores.csv` and its quote as
-`data/cotizacion_proveedor_<code>.csv` or `.txt` (any layout). No code changes.
+To analyse other files, drag `.csv` or `.txt` files onto the page before running. A file replaces
+the sample with the same name. To add a supplier, load its quote as
+`cotizacion_proveedor_<CODE>.csv` or `.txt` (any layout) and a `proveedores.csv` that lists it.
+Loaded files are checked (name, size, text only) and never saved; no code changes are needed.
 
 ## Expected result
 
@@ -87,7 +89,7 @@ Not bought, on purpose:
 ## Tests and checks
 
 ```bash
-pnpm test        # 130 tests: domain, agent (recorded LLM answers), database, actions
+pnpm test        # 149 tests: domain, agent (recorded LLM answers), database, actions
 pnpm lint        # Biome
 pnpm typecheck
 pnpm build

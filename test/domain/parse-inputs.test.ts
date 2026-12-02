@@ -56,6 +56,19 @@ describe("parseSuppliers", () => {
     expect(() => parseSuppliers(header + row("../x"))).toThrow(/Proveedores/);
   });
 
+  it("names the missing columns in plain Spanish", () => {
+    expect(() => parseSuppliers("id,razon_social\nA,Solo dos columnas\n")).toThrow(
+      "Proveedores: faltan las columnas contacto, correo, plazo_entrega, forma_pago.",
+    );
+    expect(() => parseRequest("codigo,producto\nSOL-001,Papel\n")).toThrow(
+      "Solicitud de compra: faltan las columnas especificacion, cantidad, unidad.",
+    );
+  });
+
+  it("rejects a list without rows", () => {
+    expect(() => parseSuppliers(header)).toThrow("Proveedores: no tiene filas.");
+  });
+
   it("rejects two suppliers with the same code", () => {
     expect(() => parseSuppliers(header + row("A") + row("A"))).toThrow(/A.*repetido/);
   });
