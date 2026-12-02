@@ -10,11 +10,9 @@ approves each purchase order before it counts.
 
 _Leer en español: [README.es.md](README.es.md)_
 
-![The page after an analysis: the upload panel and a three-number summary](docs/screenshot-summary.png)
+![Demo: load a quote file, run the analysis, read why an offer was rejected, see the proposal and approve an order](docs/demo.gif)
 
-![A draft purchase order with its totals and the approve and reject buttons](docs/screenshot-order.png)
-
-_Screenshots of the app; the interface is in Spanish, like the sample data._
+_The whole flow in 25 seconds. The interface is in Spanish, like the sample data._
 
 The sample data in `data/` has three quotes in different formats (two CSV
 files with different columns, one plain-text email), a purchase request with four items, and a
