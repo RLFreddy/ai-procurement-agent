@@ -52,7 +52,7 @@ export function optimizeItem(
   let states: (State | undefined)[] = [];
   states[0] = { packs: [], costCents: 0, units: 0, suppliers: 0, deliveryHours: 0 };
 
-  offers.forEach((offer, index) => {
+  for (const offer of offers) {
     const next: (State | undefined)[] = [];
     const usedBefore = (state: State) =>
       state.packs.some((p, i) => p > 0 && offers[i].supplierId === offer.supplierId);
@@ -78,7 +78,7 @@ export function optimizeItem(
       }
     });
     states = next;
-  });
+  }
 
   let best: State | undefined;
   for (let key = Math.min(quantity, states.length - 1); key >= 0 && !best; key--) {
