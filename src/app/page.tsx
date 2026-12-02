@@ -1,7 +1,95 @@
+import { connection } from "next/server";
+import { Suspense } from "react";
+import type { AnalysisResult } from "@/agent/run-analysis";
+import { OffersTable } from "@/components/offers-table";
+import { OrderCard } from "@/components/order-card";
+import { Proposal } from "@/components/proposal";
+import { RunButton } from "@/components/run-button";
+import { db } from "@/db/client";
+import { getLatestRun } from "@/db/queries";
+import { formatDateTime, strings } from "@/ui/strings";
+
+type StoredResult = Omit<AnalysisResult, "inputHash" | "orders">;
+
+function Section(props: { title: string; description: string; children: React.ReactNode }) {
+  return (
+    <section className="space-y-3">
+      <div>
+        <h2 className="text-lg font-semibold">{props.title}</h2>
+        <p className="text-sm text-muted-foreground">{props.description}</p>
+      </div>
+      {props.children}
+    </section>
+  );
+}
+
+async function LatestRun() {
+  await connection(); // always read the database at request time
+  const latest = await getLatestRun(db);
+  if (!latest) {
+    return <p className="rounded-lg border border-dashed p-8 text-center">{strings.run.empty}</p>;
+  }
+  const result = latest.run.result as StoredResult;
+
+  return (
+    <div className="space-y-10">
+      <p className="text-sm text-muted-foreground">
+        {strings.run.lastRun}: {formatDateTime(latest.run.createdAt)} · {strings.run.model}:{" "}
+        {latest.run.model}
+      </p>
+
+      {result.warnings.length > 0 && (
+        <div className="rounded-lg border border-destructive/40 bg-destructive/5 p-4 text-sm">
+          <p className="font-medium">{strings.run.warningsTitle}</p>
+          <ul className="mt-1 list-disc pl-5">
+            {result.warnings.map((w) => (
+              <li key={w}>{w}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <Section title={strings.offers.title} description={strings.offers.description}>
+        <OffersTable
+          request={result.request}
+          suppliers={result.suppliers}
+          lines={result.lines}
+          matches={result.matches}
+        />
+      </Section>
+
+      <Section title={strings.proposal.title} description={strings.proposal.description}>
+        <Proposal plans={result.plans} explanations={result.explanations} />
+      </Section>
+
+      <Section title={strings.orders.title} description={strings.orders.description}>
+        {latest.orders.length === 0 ? (
+          <p className="text-sm text-muted-foreground">{strings.orders.none}</p>
+        ) : (
+          <div className="space-y-6">
+            {latest.orders.map((order) => (
+              <OrderCard key={order.id} order={order} />
+            ))}
+          </div>
+        )}
+      </Section>
+    </div>
+  );
+}
+
 export default function Home() {
   return (
-    <main className="mx-auto w-full max-w-5xl p-6">
-      <h1 className="text-2xl font-semibold">Agente de compras</h1>
+    <main className="mx-auto w-full max-w-6xl space-y-8 p-4 sm:p-8">
+      <header className="flex flex-wrap items-start justify-between gap-4">
+        <div className="max-w-2xl">
+          <h1 className="text-2xl font-semibold">{strings.appTitle}</h1>
+          <p className="text-sm text-muted-foreground">{strings.appSubtitle}</p>
+        </div>
+        <RunButton />
+      </header>
+      <Suspense fallback={<p className="text-sm text-muted-foreground">{strings.run.loading}</p>}>
+        <LatestRun />
+      </Suspense>
     </main>
   );
 }

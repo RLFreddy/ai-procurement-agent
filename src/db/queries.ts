@@ -70,6 +70,17 @@ export async function getLatestRun(db: Db): Promise<RunView | null> {
   return { run, orders: orderRows.map((o) => ({ ...o, approval: byOrder.get(o.id) ?? null })) };
 }
 
+/** One order with its decision (for the print page). */
+export async function getOrder(db: Db, orderId: string): Promise<OrderView | null> {
+  const [row] = await db
+    .select({ order: orders, approval: approvals })
+    .from(orders)
+    .leftJoin(approvals, eq(approvals.orderId, orders.id))
+    .where(eq(orders.id, orderId))
+    .limit(1);
+  return row ? { ...row.order, approval: row.approval } : null;
+}
+
 function pgErrorCode(error: unknown): string | undefined {
   const e = error as { code?: string; cause?: { code?: string } };
   return e?.cause?.code ?? e?.code;

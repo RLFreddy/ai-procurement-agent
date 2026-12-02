@@ -1,0 +1,154 @@
+import { Badge } from "@/components/ui/badge";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { formatPen } from "@/domain/money";
+import { toOffer, unitPriceCents } from "@/domain/pricing";
+import type { Match, QuoteLine, RequestItem, Supplier, Verdict } from "@/domain/types";
+import { strings, UNIT_LABELS } from "@/ui/strings";
+
+const VERDICT_VARIANT: Record<Verdict, "default" | "destructive" | "outline"> = {
+  accept: "default",
+  reject: "destructive",
+  doubtful: "outline",
+};
+
+function OfferRow({
+  line,
+  match,
+  supplier,
+}: {
+  line: QuoteLine;
+  match?: Match;
+  supplier?: Supplier;
+}) {
+  const s = strings.offers;
+  return (
+    <TableRow className="align-top">
+      <TableCell className="font-medium">
+        {line.supplierId}
+        <div className="text-xs text-muted-foreground">{supplier?.name}</div>
+      </TableCell>
+      <TableCell className="max-w-72 whitespace-normal">
+        {line.description}
+        <details className="mt-1 text-xs text-muted-foreground">
+          <summary className="cursor-pointer select-none">{s.details}</summary>
+          {match && (
+            <p className="mt-1">
+              <span className="font-medium">{s.reason}:</span> {match.reason}
+            </p>
+          )}
+          <blockquote className="mt-1 border-l-2 pl-2 font-mono">{line.sourceText}</blockquote>
+        </details>
+      </TableCell>
+      <TableCell className="whitespace-nowrap">
+        S/ {line.price.toFixed(2)}
+        {s.perPack(line.packSize)}
+        <div className="text-xs text-muted-foreground">
+          {line.includesIgv ? s.withIgv : s.withoutIgv}
+        </div>
+      </TableCell>
+      <TableCell className="text-right font-mono">
+        {formatPen(Math.round(unitPriceCents(toOffer(line))))}
+      </TableCell>
+      <TableCell className="text-right">
+        {line.stockPacks === null ? (
+          <span className="text-muted-foreground">{s.stockUnknown}</span>
+        ) : (
+          s.packs(line.stockPacks, line.packSize)
+        )}
+      </TableCell>
+      <TableCell>
+        {match ? (
+          <Badge variant={VERDICT_VARIANT[match.verdict]}>{strings.verdicts[match.verdict]}</Badge>
+        ) : (
+          "—"
+        )}
+      </TableCell>
+    </TableRow>
+  );
+}
+
+function Header() {
+  const s = strings.offers;
+  return (
+    <TableHeader>
+      <TableRow>
+        <TableHead>{s.supplier}</TableHead>
+        <TableHead>{s.product}</TableHead>
+        <TableHead>{s.written}</TableHead>
+        <TableHead className="text-right">{s.perUnit}</TableHead>
+        <TableHead className="text-right">{s.stock}</TableHead>
+        <TableHead>{s.verdict}</TableHead>
+      </TableRow>
+    </TableHeader>
+  );
+}
+
+export function OffersTable(props: {
+  request: RequestItem[];
+  suppliers: Supplier[];
+  lines: QuoteLine[];
+  matches: Match[];
+}) {
+  const supplierById = new Map(props.suppliers.map((s) => [s.id, s]));
+  const matchByLine = new Map(props.matches.map((m) => [m.lineId, m]));
+  const unmatched = props.lines.filter((l) => l.requestItemId === null);
+
+  return (
+    <div className="space-y-6">
+      {props.request.map((item) => {
+        const lines = props.lines.filter((l) => l.requestItemId === item.id);
+        return (
+          <div key={item.id}>
+            <h3 className="font-medium">
+              {item.id} · {item.product}{" "}
+              <span className="font-normal text-muted-foreground">
+                — {item.spec} · {item.quantity} {UNIT_LABELS[item.unit]}
+              </span>
+            </h3>
+            {lines.length === 0 ? (
+              <p className="text-sm text-muted-foreground">{strings.offers.noOffers}</p>
+            ) : (
+              <Table>
+                <Header />
+                <TableBody>
+                  {lines.map((line) => (
+                    <OfferRow
+                      key={line.lineId}
+                      line={line}
+                      match={matchByLine.get(line.lineId)}
+                      supplier={supplierById.get(line.supplierId)}
+                    />
+                  ))}
+                </TableBody>
+              </Table>
+            )}
+          </div>
+        );
+      })}
+      {unmatched.length > 0 && (
+        <div>
+          <h3 className="font-medium">{strings.offers.unmatched}</h3>
+          <Table>
+            <Header />
+            <TableBody>
+              {unmatched.map((line) => (
+                <OfferRow
+                  key={line.lineId}
+                  line={line}
+                  supplier={supplierById.get(line.supplierId)}
+                />
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      )}
+    </div>
+  );
+}

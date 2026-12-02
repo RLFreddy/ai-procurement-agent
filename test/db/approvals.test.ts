@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { sql } from "drizzle-orm";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { createDb } from "@/db/connection";
-import { decideOrder, getLatestRun, saveRun } from "@/db/queries";
+import { decideOrder, getLatestRun, getOrder, saveRun } from "@/db/queries";
 import { approvals, llmCache, orders, runs } from "@/db/schema";
 import { parseRequest, parseSuppliers } from "@/domain/parse-inputs";
 import { planPurchase } from "@/domain/plan-purchase";
@@ -52,6 +52,20 @@ describe("runs and orders", () => {
 
   it("returns null when there is no run yet", async () => {
     expect(await getLatestRun(db)).toBeNull();
+  });
+});
+
+describe("getOrder", () => {
+  it("returns one order with its decision", async () => {
+    const { orderIds } = await saveRun(db, newRun, plan.orders);
+    await decideOrder(db, { orderId: orderIds[1], decision: "rejected", decidedBy: "Ana" });
+    const order = await getOrder(db, orderIds[1]);
+    expect(order?.supplierId).toBe("C");
+    expect(order?.approval?.decision).toBe("rejected");
+  });
+
+  it("returns null for an unknown order", async () => {
+    expect(await getOrder(db, randomUUID())).toBeNull();
   });
 });
 
