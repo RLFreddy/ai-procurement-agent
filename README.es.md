@@ -52,6 +52,9 @@ archivos reutilizan las respuestas guardadas. Luego, en cada orden, pulsa **Apro
 
 Si el puerto 3000 está ocupado: `pnpm dev --port 3100`.
 
+Para agregar un proveedor, añade una fila a `data/proveedores.csv` y su cotización como
+`data/cotizacion_proveedor_<código>.csv` o `.txt` (en cualquier formato). Sin cambiar código.
+
 ## Resultado esperado
 
 Dos órdenes, ninguna para el proveedor A:
@@ -86,7 +89,7 @@ No se compran, a propósito:
 ## Pruebas y verificaciones
 
 ```bash
-pnpm test        # 116 pruebas: dominio, agente (respuestas grabadas del LLM), base de datos, acciones
+pnpm test        # 130 pruebas: dominio, agente (respuestas grabadas del LLM), base de datos, acciones
 pnpm lint        # Biome
 pnpm typecheck
 pnpm build

@@ -51,6 +51,9 @@ No key? `pnpm seed:demo` stores a run built from the recorded model answers in
 
 If port 3000 is busy: `pnpm dev --port 3100`.
 
+To add a supplier, add a row to `data/proveedores.csv` and its quote as
+`data/cotizacion_proveedor_<code>.csv` or `.txt` (any layout). No code changes.
+
 ## Expected result
 
 Two orders, none for supplier A:
@@ -84,7 +87,7 @@ Not bought, on purpose:
 ## Tests and checks
 
 ```bash
-pnpm test        # 116 tests: domain, agent (recorded LLM answers), database, actions
+pnpm test        # 130 tests: domain, agent (recorded LLM answers), database, actions
 pnpm lint        # Biome
 pnpm typecheck
 pnpm build

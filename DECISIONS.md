@@ -10,8 +10,8 @@ _Leer en español: [DECISIONS.es.md](DECISIONS.es.md)_
   `doubtful`, `reject`), converts prices to integer cents without IGV, finds the exact
   minimum-cost quantities (respecting stock and closed boxes) and computes IGV once per order.
   Only a person can approve an order, and only once.
-- **A fixed pipeline, not an autonomous agent.** The model has no tools and cannot act, so it is
-  easy to test and hard to misuse.
+- **A bounded agent in a fixed pipeline.** The agent reads and judges; it has no tools and cannot
+  act, so it is easy to test and hard to misuse.
 - **The model's answers are checked, not trusted.** Each line must cite the supplier's text, and
   its price, stock and pack size must appear in it. Each attribute check must quote the supplier's
   own words. Quote text is passed as data, never as instructions.
@@ -43,7 +43,7 @@ _Leer en español: [DECISIONS.es.md](DECISIONS.es.md)_
 ## Limitations
 
 - No login: the approver types a name.
-- The input files are fixed in `data/`; there is no upload.
+- Input files are read from `data/` (one quote per supplier in the list); there is no web upload.
 - The judge sees one quote line at a time, without the CSV header or nearby lines.
 - The model can still misjudge equivalence. That is why doubtful offers are not bought and every
   order waits for a person.

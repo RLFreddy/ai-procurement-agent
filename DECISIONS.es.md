@@ -10,8 +10,8 @@ _Read in English: [DECISIONS.md](DECISIONS.md)_
   veredicto (`accept`, `doubtful`, `reject`), pasa los precios a céntimos enteros sin IGV, busca
   las cantidades de costo mínimo exacto (respetando stock y cajas cerradas) y calcula el IGV una
   vez por orden. Solo una persona puede aprobar una orden, y una sola vez.
-- **Un flujo fijo, no un agente autónomo.** El modelo no tiene herramientas ni puede actuar, así
-  que es fácil de probar y difícil de mal usar.
+- **Un agente acotado dentro de un flujo fijo.** El agente lee y juzga; no tiene herramientas ni
+  puede actuar, así que es fácil de probar y difícil de mal usar.
 - **Las respuestas del modelo se comprueban, no se creen.** Cada línea debe citar el texto del
   proveedor, y su precio, stock y presentación deben aparecer en él. Cada comprobación de atributo
   debe citar las palabras del proveedor. El texto de las cotizaciones se pasa como dato, nunca como
@@ -45,7 +45,7 @@ _Read in English: [DECISIONS.md](DECISIONS.md)_
 ## Limitaciones
 
 - Sin login: quien aprueba escribe su nombre.
-- Los archivos de entrada están fijos en `data/`; no hay carga de archivos.
+- Los archivos se leen de `data/` (una cotización por proveedor de la lista); no hay carga web.
 - El juez ve una línea de la cotización a la vez, sin la cabecera del CSV ni las líneas vecinas.
 - El modelo aún puede equivocarse al juzgar la equivalencia. Por eso las ofertas dudosas no se
   compran y cada orden espera a una persona.
