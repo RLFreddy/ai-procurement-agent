@@ -10,6 +10,12 @@ approves each purchase order before it counts.
 
 _Leer en español: [README.es.md](README.es.md)_
 
+![The page after an analysis: the upload panel and a three-number summary](docs/screenshot-summary.png)
+
+![A draft purchase order with its totals and the approve and reject buttons](docs/screenshot-order.png)
+
+_Screenshots of the app; the interface is in Spanish, like the sample data._
+
 The sample data in `data/` has three quotes in different formats (two CSV
 files with different columns, one plain-text email), a purchase request with four items, and a
 supplier list. The app compares the offers in the same unit and without IGV, respects stock and

@@ -10,6 +10,10 @@ y una persona aprueba cada orden de compra antes de que cuente.
 
 _Read in English: [README.md](README.md)_
 
+![La página después de un análisis: el panel de carga y un resumen en tres números](docs/screenshot-summary.png)
+
+![Una orden de compra en borrador con sus totales y los botones de aprobar y rechazar](docs/screenshot-order.png)
+
 Los datos de ejemplo en `data/` traen tres cotizaciones en formatos distintos (dos
 CSV con columnas diferentes y un correo en texto plano), una solicitud de compra con cuatro ítems
 y una lista de proveedores. La app compara las ofertas en la misma unidad y sin IGV, respeta el
