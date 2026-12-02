@@ -89,6 +89,58 @@ describe("matchProducts", () => {
     expect((await one(loose, "B-1")).verdict).toBe("accept");
   });
 
+  describe("evidence that does not support the claim", () => {
+    // Final review 2026-12-01: a plain substring test let "500" (the stock column) prove
+    // "paquete de 500 hojas" on a pack of 100 sheets.
+    const csvRow = "PA-175;Papel bond A4 75gr paquete 100 hojas;paquete;4,20;500";
+    const paper = { ...line("A-0"), sourceText: csvRow, description: csvRow };
+    const paperJudgment = (evidence: string[], status: Status[] = ["match", "match", "match"]) => ({
+      matches: [
+        {
+          lineId: paper.lineId,
+          requestItemId: "SOL-001",
+          checks: evidence.map((e, k) => ({
+            attributeId: `SOL-001.${k}`,
+            evidence: e,
+            reason: "r",
+            status: status[k],
+          })),
+        },
+      ],
+    });
+    const verdict = async (judgment: unknown) =>
+      (await run({ match: judgment }, [paper]))[0].verdict;
+
+    it("needs a word, not a bare number from another column", async () => {
+      expect(await verdict(paperJudgment(["Papel bond A4", "75gr", "500"]))).toBe("doubtful");
+    });
+
+    it("needs whole words of at least three characters", async () => {
+      expect(await verdict(paperJudgment(["Papel bond A4", "75gr", "a"]))).toBe("doubtful");
+      expect(await verdict(paperJudgment(["pel bond", "75gr", "paquete 100 hojas"]))).toBe(
+        "doubtful",
+      );
+    });
+
+    it("needs the number of the attribute in the evidence of a match", async () => {
+      expect(await verdict(paperJudgment(["Papel bond A4", "Papel bond A4", "paquete"]))).toBe(
+        "doubtful",
+      );
+    });
+
+    it("still accepts a quote that states every attribute", async () => {
+      const full = { ...paper, sourceText: "Papel bond A4 75gr, paquete de 500 hojas" };
+      const judgment = paperJudgment(["Papel bond A4", "75gr", "paquete de 500 hojas"]);
+      expect((await run({ match: judgment }, [full]))[0].verdict).toBe("accept");
+    });
+  });
+
+  it("rejects when the model returns both a match and a contradiction for one attribute", async () => {
+    const both = judge("B-1", "SOL-002");
+    both.checks.push({ ...both.checks[1], status: "contradicts" });
+    expect((await one(both, "B-1")).verdict).toBe("reject");
+  });
+
   it("treats an attribute the model did not check as not stated", async () => {
     const partial = judge("B-1", "SOL-002");
     partial.checks = partial.checks.slice(0, 2);

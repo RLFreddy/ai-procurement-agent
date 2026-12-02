@@ -26,7 +26,7 @@ export const GLOSSARY: { terms: string[]; note: string }[] = [
     note: 'A paint marker ("marcador de pintura", often called "acrílico") is not a whiteboard marker.',
   },
   {
-    terms: ["domestico", "hogar"],
+    terms: ["domestic", "hogar"],
     note: 'A household detergent ("uso doméstico", "hogar") is not an industrial detergent.',
   },
   {

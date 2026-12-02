@@ -2,6 +2,7 @@
 
 /** Wilson 95 % interval for k successes in n trials. */
 export function wilson(k: number, n: number): [number, number] {
+  if (n === 0) return [0, 1];
   const z = 1.96;
   const p = k / n;
   const center = (p + (z * z) / (2 * n)) / (1 + (z * z) / n);
@@ -14,7 +15,8 @@ type V = (typeof VERDICTS)[number];
 
 /**
  * Expected-against-got counts. A false accept (buying something that should not be bought) is the
- * costly error, so it is listed by case id.
+ * costly error, so it is listed by case id. Runs of one case are not independent (temperature 0),
+ * so false accepts and their denominator count each case once.
  */
 export function confusion(results: { id: string; expected: V; got: V }[]) {
   const matrix = Object.fromEntries(
@@ -24,9 +26,9 @@ export function confusion(results: { id: string; expected: V; got: V }[]) {
   return {
     matrix,
     correct: results.filter((r) => r.expected === r.got).length,
-    falseAccepts: results
-      .filter((r) => r.got === "accept" && r.expected !== "accept")
-      .map((r) => r.id),
-    shouldNotAccept: results.filter((r) => r.expected !== "accept").length,
+    falseAccepts: unique(results.filter((r) => r.got === "accept" && r.expected !== "accept")),
+    shouldNotAccept: unique(results.filter((r) => r.expected !== "accept")).length,
   };
 }
+
+const unique = (rows: { id: string }[]) => [...new Set(rows.map((r) => r.id))];

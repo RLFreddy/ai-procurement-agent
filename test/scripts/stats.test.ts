@@ -27,6 +27,22 @@ describe("confusion", () => {
   });
 });
 
+describe("confusion over several runs", () => {
+  it("counts each case once for false accepts, since runs of one case are not independent", () => {
+    const run = (got: "accept" | "reject") => [
+      { id: "a", expected: "reject" as const, got },
+      { id: "b", expected: "reject" as const, got: "reject" as const },
+    ];
+    const result = confusion([...run("accept"), ...run("accept"), ...run("reject")]);
+    expect(result.falseAccepts).toEqual(["a"]);
+    expect(result.shouldNotAccept).toBe(2);
+  });
+
+  it("has no interval for zero trials", () => {
+    expect(wilson(0, 0)).toEqual([0, 1]);
+  });
+});
+
 describe("matching eval cases", () => {
   type Case = { id: string; item: string; text: string; expected: string };
   const cases = JSON.parse(

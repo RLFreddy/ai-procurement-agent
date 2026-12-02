@@ -83,14 +83,17 @@ function decide(
   }
 
   // A match or contradiction counts only if its evidence is written in the supplier's own text;
-  // otherwise the model may have filled a gap, so the attribute is treated as not stated.
-  const quote = normalizeText(line.sourceText);
+  // otherwise the model may have filled a gap, so the attribute is treated as not stated. If the
+  // model answers twice for one attribute, a supported contradiction wins.
+  const quote = words(line.sourceText);
   const checks = (attributes.get(chosen) ?? []).map((attribute) => {
-    const check = judgment.checks.find((c) => c.attributeId === attribute.id);
-    const evidence = normalizeText(check?.evidence ?? "");
-    const grounded = evidence !== "" && quote.includes(evidence);
-    const status = check && check.status !== "not_stated" && grounded ? check.status : "not_stated";
-    return { label: attribute.label, status, reason: check?.reason };
+    const supported = judgment.checks.filter(
+      (c) => c.attributeId === attribute.id && supports(c, attribute.label, quote),
+    );
+    const check =
+      supported.find((c) => c.status === "contradicts") ??
+      supported.find((c) => c.status === "match");
+    return { label: attribute.label, status: check?.status ?? "not_stated", reason: check?.reason };
   });
   const contradicted = checks.filter((c) => c.status === "contradicts");
   if (contradicted.length > 0) {
@@ -113,4 +116,26 @@ function decide(
   }
   const labels = checks.map((c) => c.label).join(", ");
   return { ...base, requestItemId: chosen, verdict: "accept", reason: `Cumple: ${labels}.` };
+}
+
+/** Text as a run of whole words between spaces, so a search can only match whole words. */
+const words = (text: string) =>
+  ` ${normalizeText(text)
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim()} `;
+const numbers = (text: string) => normalizeText(text).match(/\d+/g) ?? [];
+
+/**
+ * Whether a check's evidence backs it: whole words of the quote, with a letter and at least three
+ * characters (a bare number may be the price or stock column), and for a match, every number of
+ * the attribute ("75 g/m²", "500 hojas").
+ */
+function supports(check: Judgment["checks"][number], label: string, quote: string): boolean {
+  if (check.status === "not_stated") return false;
+  const evidence = words(check.evidence).trim();
+  if (evidence.length < 3 || !/\p{L}/u.test(evidence) || !quote.includes(` ${evidence} `)) {
+    return false;
+  }
+  const stated = new Set(numbers(check.evidence));
+  return check.status === "contradicts" || numbers(label).every((n) => stated.has(n));
 }

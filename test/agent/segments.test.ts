@@ -39,6 +39,7 @@ describe("glossaryFor", () => {
     // Research 2026-12-01: in Peru "acrílico" alone also names paint markers; "permanente" and
     // "pintura" are the words that rule a whiteboard marker out.
     expect(glossaryFor(["Plumón permanente"]).join(" ")).toMatch(/permanent.*not dry-erase/i);
+    expect(glossaryFor(["Detergente limpieza doméstica"]).join(" ")).toMatch(/household/);
     expect(glossaryFor(["Marcador de pintura acrílica"]).join(" ")).toMatch(/paint marker/i);
   });
 });
