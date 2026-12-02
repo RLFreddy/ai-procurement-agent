@@ -6,7 +6,7 @@ import { OrderLines } from "@/components/order-lines";
 import { PrintButton } from "@/components/print-button";
 import { db } from "@/db/client";
 import { getOrder } from "@/db/queries";
-import { strings } from "@/ui/strings";
+import { formatDateTime, strings } from "@/ui/strings";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -43,7 +43,12 @@ async function PrintableOrder({ params }: { params: Promise<{ id: string }> }) {
         igvCents={order.igvCents}
         totalCents={order.totalCents}
       />
-      {order.approval?.decision !== "approved" && (
+      {order.approval?.decision === "approved" ? (
+        <p className="text-sm">
+          {s.status.approved}{" "}
+          {s.decidedBy(order.approval.decidedBy, formatDateTime(order.approval.decidedAt))}
+        </p>
+      ) : (
         <p className="text-sm font-medium text-destructive">{strings.print.notApproved}</p>
       )}
     </article>
