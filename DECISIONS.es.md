@@ -66,10 +66,17 @@ Donde los datos no son claros, estos son los supuestos:
   línea; una línea que falla una comprobación (esquema, unidad, números que no están en el texto,
   una línea con precio marcada como no oferta) se vuelve a pedir con el problema, como máximo dos
   veces, y si sigue fallando se muestra como advertencia. Un glosario pequeño (bond, resma, plumón
-  de pizarra) se añade como dato cuando aparecen sus palabras. `pnpm eval --runs N` lo mide: la
+  de pizarra, y lo que _no_ lo es: permanente, de pintura, doméstico) se añade como dato cuando
+  aparecen sus palabras. Cada comprobación de atributo debe citar las palabras del proveedor; una
+  cita que no está en el texto cuenta como «no lo indica», así el modelo no puede rellenar un hueco
+  ni inventar una contradicción. `pnpm eval --runs N` lo mide: la
   primera versión (una respuesta libre por cotización, razonamiento encendido) acertaba en unas 2
-  de 5 corridas con 19 000 tokens de salida y 47 s; la actual acertó en 25 de 25 con unos 3 600
-  tokens de salida y 10 s.
+  de 5 corridas con 19 000 tokens de salida y 47 s; la actual acertó en 25 de 25 con unos 4 000
+  tokens de salida y 10 s. `pnpm eval:matching` prueba solo al juez con 31 ofertas escritas a mano
+  que cambian un detalle (gramaje, punta, tamaño, doméstico en vez de industrial, instrucciones
+  inyectadas en el texto). En 3 corridas: 0 aceptaciones falsas de 72 ofertas que no se deben
+  comprar (cota superior al 95 %: 5 %) y 4 ofertas válidas marcadas `doubtful`, el lado seguro.
+  Encontró una aceptación falsa (detergente doméstico aceptado como industrial), ya corregida.
 - **Al construirlo:** Claude Code ayudó con el diseño, el plan, el código y la revisión. Todo se
   comprobó contra los datos de ejemplo. Correcciones notables (registro completo, en inglés:
   [docs/ai-log.md](docs/ai-log.md)): cambió varias veces de capa de base de datos hasta que lo decidí con
@@ -84,6 +91,7 @@ Donde los datos no son claros, estos son los supuestos:
 - Sin login: quien aprueba escribe su nombre. Un sistema real necesita autenticación y roles.
 - Una sola moneda (PEN) y una sola tasa de impuesto.
 - Los archivos de entrada están fijos en `data/`; no hay carga de archivos.
-- El modelo aún puede equivocarse al juzgar si dos productos son equivalentes. Por eso las líneas
-  `doubtful` nunca se compran y cada orden espera a una persona.
+- El modelo aún puede equivocarse al juzgar si dos productos son equivalentes. El eval acota ese
+  error pero no lo descarta; por eso las líneas `doubtful` nunca se compran y cada orden espera a
+  una persona.
 - Las órdenes aprobadas todavía no se envían por correo (extensión opcional).

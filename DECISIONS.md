@@ -59,10 +59,17 @@ Where the data is unclear, these are the assumptions:
   JSON schema with the allowed ids as enums, answers cached by a hash of the request. Code numbers
   the quote lines and requires one answer per line; a line that fails a check (schema, unit,
   numbers not in the text, a priced line marked as no offer) is asked again with the problem, at
-  most twice, then shown as a warning. A small glossary (bond, resma, whiteboard marker) is added
-  as data when its words appear. `pnpm eval --runs N` measures it: the first version (one free
+  most twice, then shown as a warning. A small glossary (bond, resma, whiteboard marker, and what
+  is _not_ one: permanent, paint, household) is added as data when its words appear. Each attribute
+  check must quote the supplier's own words; a quote that is not in the text counts as not stated,
+  so the model cannot fill a gap or invent a contradiction. `pnpm eval --runs N` measures it: the first version (one free
   answer per quote, reasoning on) was right in about 2 of 5 runs with 19,000 output tokens and
-  47 s; the current one was right in 25 of 25 with about 3,600 output tokens and 10 s.
+  47 s; the current one was right in 25 of 25 with about 4,000 output tokens and 10 s.
+  `pnpm eval:matching` tests the judge alone on 31 hand-written offers that each change one detail
+  (weight, tip, size, household instead of industrial, prompt injection in the text). Over 3 runs:
+  0 false accepts out of 72 offers that should not be bought (95 % upper bound 5 %), and 4 valid
+  offers marked `doubtful`, the safe side. It found one false accept (household detergent accepted
+  as industrial), now fixed.
 - **While building:** Claude Code helped with design, plan, code and review. Everything was
   checked against the sample data. Notable corrections ([full log](docs/ai-log.md)): it kept
   switching the database layer until I settled it with adoption data and docs; it proposed a login
@@ -76,6 +83,7 @@ Where the data is unclear, these are the assumptions:
 - No login: the approver types a name. A real system needs authentication and roles.
 - One currency (PEN) and one tax rate.
 - The input files are fixed in `data/`; there is no upload.
-- The model can still misjudge whether two products are equivalent. That is why `doubtful` lines
-  are never bought and every order waits for a person.
+- The model can still misjudge whether two products are equivalent. The eval bounds that error
+  but cannot rule it out; that is why `doubtful` lines are never bought and every order waits for a
+  person.
 - Approved orders are not emailed yet (optional extension).
