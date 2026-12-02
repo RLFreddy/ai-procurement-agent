@@ -28,7 +28,7 @@ export function Proposal({
                 <Badge variant="secondary">{s.covered}</Badge>
               )}
               <span className="text-sm text-muted-foreground">
-                {s.itemTotal}: <span className="font-mono">{formatPen(plan.totalCents)}</span>
+                {s.itemTotal}: <span className="tabular-nums">{formatPen(plan.totalCents)}</span>
               </span>
             </div>
           </div>

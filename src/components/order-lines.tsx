@@ -44,8 +44,12 @@ export function OrderLines(props: {
                 </span>
               )}
             </TableCell>
-            <TableCell className="text-right font-mono">{formatPen(line.packPriceCents)}</TableCell>
-            <TableCell className="text-right font-mono">{formatPen(line.lineTotalCents)}</TableCell>
+            <TableCell className="text-right tabular-nums">
+              {formatPen(line.packPriceCents)}
+            </TableCell>
+            <TableCell className="text-right tabular-nums">
+              {formatPen(line.lineTotalCents)}
+            </TableCell>
           </TableRow>
         ))}
       </TableBody>
@@ -54,19 +58,21 @@ export function OrderLines(props: {
           <TableCell colSpan={4} className="text-right">
             {s.subtotal}
           </TableCell>
-          <TableCell className="text-right font-mono">{formatPen(props.subtotalCents)}</TableCell>
+          <TableCell className="text-right tabular-nums">
+            {formatPen(props.subtotalCents)}
+          </TableCell>
         </TableRow>
         <TableRow>
           <TableCell colSpan={4} className="text-right">
             {s.igv}
           </TableCell>
-          <TableCell className="text-right font-mono">{formatPen(props.igvCents)}</TableCell>
+          <TableCell className="text-right tabular-nums">{formatPen(props.igvCents)}</TableCell>
         </TableRow>
         <TableRow>
           <TableCell colSpan={4} className="text-right font-semibold">
             {s.total}
           </TableCell>
-          <TableCell className="text-right font-mono font-semibold">
+          <TableCell className="text-right tabular-nums font-semibold">
             {formatPen(props.totalCents)}
           </TableCell>
         </TableRow>

@@ -1,3 +1,4 @@
+import { TriangleAlertIcon } from "lucide-react";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import type { AnalysisResult } from "@/agent/run-analysis";
@@ -20,7 +21,7 @@ function Section(props: { title: string; description: string; children: React.Re
   return (
     <section className="space-y-3">
       <div>
-        <h2 className="text-lg font-semibold">{props.title}</h2>
+        <h2 className="text-lg font-semibold tracking-tight">{props.title}</h2>
         <p className="text-sm text-muted-foreground">{props.description}</p>
       </div>
       {props.children}
@@ -46,8 +47,14 @@ async function LatestRun() {
       <RunSummary summary={summarizeRun(result.plans, latest.orders)} />
 
       {result.warnings.length > 0 && (
-        <div className="rounded-lg border border-destructive/40 bg-destructive/5 p-4 text-sm">
-          <p className="font-medium">{strings.run.warningsTitle}</p>
+        <div
+          role="status"
+          className="rounded-lg border border-amber-500/50 bg-amber-500/10 p-4 text-sm"
+        >
+          <p className="flex items-center gap-2 font-medium">
+            <TriangleAlertIcon className="size-4" />
+            {strings.run.warningsTitle}
+          </p>
           <ul className="mt-1 list-disc pl-5">
             {result.warnings.map((w) => (
               <li key={w}>{w}</li>
@@ -98,7 +105,7 @@ export default function Home() {
   return (
     <main className="mx-auto w-full max-w-6xl space-y-8 p-4 sm:p-8">
       <header className="max-w-2xl">
-        <h1 className="text-2xl font-semibold">{strings.appTitle}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{strings.appTitle}</h1>
         <p className="text-sm text-muted-foreground">{strings.appSubtitle}</p>
       </header>
       <RunPanel />

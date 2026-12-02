@@ -35,7 +35,7 @@ export function OrderCard({ order }: { order: OrderView }) {
         <CardTitle className="flex flex-wrap items-center gap-2">
           {s.order(order.supplierId)} · {supplier.name}
           <OrderStatus order={order} />
-          <span className="ml-auto font-mono">{formatPen(order.totalCents)}</span>
+          <span className="ml-auto tabular-nums">{formatPen(order.totalCents)}</span>
         </CardTitle>
         <CardDescription>
           {s.contact}: {supplier.contact} ({supplier.email}) · {s.payment}: {supplier.paymentTerms}{" "}

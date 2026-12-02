@@ -1,3 +1,4 @@
+import { CheckIcon, CircleHelpIcon, XIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {
   Table,
@@ -18,6 +19,23 @@ const VERDICT_VARIANT: Record<Verdict, "default" | "destructive" | "outline"> = 
   reject: "destructive",
   doubtful: "outline",
 };
+
+// An icon next to the word, so the verdict does not depend on colour.
+const VERDICT_ICON: Record<Verdict, typeof CheckIcon> = {
+  accept: CheckIcon,
+  reject: XIcon,
+  doubtful: CircleHelpIcon,
+};
+
+function VerdictBadge({ verdict }: { verdict: Verdict }) {
+  const Icon = VERDICT_ICON[verdict];
+  return (
+    <Badge variant={VERDICT_VARIANT[verdict]}>
+      <Icon aria-hidden="true" />
+      {strings.verdicts[verdict]}
+    </Badge>
+  );
+}
 
 function OfferRow({
   line,
@@ -54,7 +72,7 @@ function OfferRow({
           {line.includesIgv ? s.withIgv : s.withoutIgv}
         </div>
       </TableCell>
-      <TableCell className="text-right font-mono">
+      <TableCell className="text-right tabular-nums">
         {formatPen(Math.round(unitPriceCents(toOffer(line))))}
       </TableCell>
       <TableCell className="text-right">
@@ -64,13 +82,7 @@ function OfferRow({
           s.packs(line.stockPacks, line.packSize)
         )}
       </TableCell>
-      <TableCell>
-        {match ? (
-          <Badge variant={VERDICT_VARIANT[match.verdict]}>{strings.verdicts[match.verdict]}</Badge>
-        ) : (
-          "—"
-        )}
-      </TableCell>
+      <TableCell>{match ? <VerdictBadge verdict={match.verdict} /> : "—"}</TableCell>
     </TableRow>
   );
 }
