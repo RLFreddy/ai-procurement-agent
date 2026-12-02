@@ -5,8 +5,10 @@ _Read in English: [DECISIONS.md](DECISIONS.md)_
 ## Quién hace qué
 
 - **El LLM lee y juzga.** Tiene dos tareas: convertir cada cotización (CSV o correo en texto libre)
-  en líneas estructuradas y juzgar si cada línea es el producto solicitado (`accept`, `doubtful`,
-  `reject`), con un motivo. Son las partes que necesitan entender lenguaje.
+  en líneas estructuradas y decir, para cada atributo del producto solicitado, si la oferta lo
+  indica, lo contradice o no lo dice. Son las partes que necesitan entender lenguaje. El código
+  convierte esas respuestas en el veredicto (`accept`, `doubtful`, `reject`), así las mismas
+  respuestas siempre dan el mismo veredicto.
 - **El código calcula.** Pasa los precios a céntimos enteros sin IGV, elige las cantidades con un
   optimizador exacto (programación dinámica sobre unidades, respetando stock y cajas cerradas; en
   empate gana la que compra menos de más, luego la de menos proveedores y luego la de entrega más
@@ -58,15 +60,24 @@ Donde los datos no son claros, estos son los supuestos:
 
 ## Cómo se usó la IA
 
-- **En el producto:** DeepSeek V4.1 Flash vía OpenRouter, temperatura 0, esquema JSON estricto, un
-  reintento si la respuesta no es válida y respuestas guardadas en caché por un hash de la
-  petición.
+- **En el producto:** DeepSeek V4.1 Flash vía OpenRouter, temperatura 0, razonamiento apagado,
+  esquema JSON estricto con los ids permitidos como enums y respuestas guardadas en caché por un
+  hash de la petición. El código numera las líneas de la cotización y exige una respuesta por
+  línea; una línea que falla una comprobación (esquema, unidad, números que no están en el texto,
+  una línea con precio marcada como no oferta) se vuelve a pedir con el problema, como máximo dos
+  veces, y si sigue fallando se muestra como advertencia. Un glosario pequeño (bond, resma, plumón
+  de pizarra) se añade como dato cuando aparecen sus palabras. `pnpm eval --runs N` lo mide: la
+  primera versión (una respuesta libre por cotización, razonamiento encendido) acertaba en unas 2
+  de 5 corridas con 19 000 tokens de salida y 47 s; la actual acertó en 25 de 25 con unos 3 600
+  tokens de salida y 10 s.
 - **Al construirlo:** Claude Code ayudó con el diseño, el plan, el código y la revisión. Todo se
   comprobó contra los datos de ejemplo. Correcciones notables (registro completo, en inglés:
   [docs/ai-log.md](docs/ai-log.md)): cambió varias veces de capa de base de datos hasta que lo decidí con
   datos de adopción y documentación; propuso una pantalla de login que el alcance no necesitaba; dos
   valores esperados en las primeras pruebas estaban mal y se recalcularon a mano; shadcn instaló
-  rangos de versión con `^` que hubo que fijar.
+  rangos de versión con `^` que hubo que fijar; las respuestas del LLM escritas a mano ocultaron
+  que el prompt de comparación nunca mostraba el texto de la cotización, y solo la primera corrida
+  real lo reveló.
 
 ## Limitaciones
 

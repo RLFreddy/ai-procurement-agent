@@ -5,8 +5,10 @@ _Leer en español: [DECISIONS.es.md](DECISIONS.es.md)_
 ## Who does what
 
 - **The LLM reads and judges.** It has two jobs: turn each quote (CSV or free-text email) into
-  structured lines, and judge whether each line is the requested product (`accept`, `doubtful`,
-  `reject`) with a reason. These are the parts that need language understanding.
+  structured lines, and say for each attribute of the requested product whether the offer states
+  it, contradicts it or does not say. These are the parts that need language understanding. Code
+  turns those checks into the verdict (`accept`, `doubtful`, `reject`), so the same checks always
+  give the same verdict.
 - **Code calculates.** It converts prices to integer cents without IGV, picks quantities with an
   exact optimizer (dynamic programming over units, respecting stock and closed boxes; ties go to
   less overbuy, then fewer suppliers, then faster delivery), and computes IGV once per order,
@@ -53,13 +55,21 @@ Where the data is unclear, these are the assumptions:
 
 ## How AI was used
 
-- **In the product:** DeepSeek V4.1 Flash via OpenRouter, temperature 0, strict JSON schema, one
-  retry on an invalid answer, answers cached by a hash of the request.
+- **In the product:** DeepSeek V4.1 Flash via OpenRouter, temperature 0, reasoning off, strict
+  JSON schema with the allowed ids as enums, answers cached by a hash of the request. Code numbers
+  the quote lines and requires one answer per line; a line that fails a check (schema, unit,
+  numbers not in the text, a priced line marked as no offer) is asked again with the problem, at
+  most twice, then shown as a warning. A small glossary (bond, resma, whiteboard marker) is added
+  as data when its words appear. `pnpm eval --runs N` measures it: the first version (one free
+  answer per quote, reasoning on) was right in about 2 of 5 runs with 19,000 output tokens and
+  47 s; the current one was right in 25 of 25 with about 3,600 output tokens and 10 s.
 - **While building:** Claude Code helped with design, plan, code and review. Everything was
   checked against the sample data. Notable corrections ([full log](docs/ai-log.md)): it kept
   switching the database layer until I settled it with adoption data and docs; it proposed a login
   screen the scope did not need; two expected values in the first tests were wrong and were
-  recomputed by hand; shadcn installed caret version ranges that had to be pinned.
+  recomputed by hand; shadcn installed caret version ranges that had to be pinned; hand-written
+  LLM fixtures hid that the matching prompt never showed the quote text, which only the first real
+  run revealed.
 
 ## Limitations
 

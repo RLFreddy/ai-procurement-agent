@@ -13,8 +13,9 @@ and records an explicit, immutable approval or rejection for each order.
 
 **The split that matters:** the LLM reads and judges, code calculates, a person approves.
 
-- The LLM turns each quote into structured lines and judges whether each line matches a requested
-  product (`accept`, `doubtful`, `reject`) with a reason.
+- The LLM turns each quote into structured lines (one answer per numbered line) and, for each
+  attribute of the requested product, says whether the offer states it, contradicts it or does
+  not say. Code turns those checks into a verdict (`accept`, `doubtful`, `reject`) with a reason.
 - Every line must quote its source text; code checks that the quote exists in the file and that
   the price, stock and pack size appear in it.
 - Code converts prices to cents without IGV, finds the exact minimum-cost allocation, builds the
@@ -78,11 +79,12 @@ Not bought, on purpose:
 ## Tests and checks
 
 ```bash
-pnpm test        # 70 tests: domain, agent (recorded LLM answers), database, actions
+pnpm test        # 88 tests: domain, agent (recorded LLM answers), database, actions
 pnpm lint        # Biome
 pnpm typecheck
 pnpm build
 pnpm eval        # optional: calls the real model and checks the totals above (needs a key)
+pnpm eval --runs 10   # repeats it; reports how often it is right, what changed, tokens per run
 ```
 
 Tests never call the LLM. Database tests run against a real Postgres (embedded locally, a service
@@ -91,7 +93,8 @@ approvals of the same order end with exactly one success, and that approvals can
 deleted.
 
 `pnpm record-fixtures` runs the real model and rewrites the recorded answers in
-`test/fixtures/llm/`; it fails unless the totals match the table above.
+`test/fixtures/llm/`; it fails unless the totals match the table above. On 2026-12-01 the real
+model gave the golden totals in 25 of 25 runs, about 10 s and 8,000 tokens per run.
 
 ## Project layout
 

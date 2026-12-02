@@ -13,8 +13,10 @@ por proveedor y registra una aprobación o un rechazo explícito e inmutable par
 
 **La división que importa:** el LLM lee y juzga, el código calcula, una persona aprueba.
 
-- El LLM convierte cada cotización en líneas estructuradas y juzga si cada línea corresponde a un
-  producto solicitado (`accept`, `doubtful`, `reject`), con un motivo.
+- El LLM convierte cada cotización en líneas estructuradas (una respuesta por línea numerada) y,
+  para cada atributo del producto solicitado, dice si la oferta lo indica, lo contradice o no lo
+  dice. El código convierte esas respuestas en un veredicto (`accept`, `doubtful`, `reject`), con un
+  motivo.
 - Cada línea debe citar su texto de origen; el código comprueba que la cita existe en el archivo y
   que el precio, el stock y el tamaño de presentación aparecen en ella.
 - El código pasa los precios a céntimos sin IGV, encuentra la asignación exacta de menor costo,
@@ -79,11 +81,12 @@ No se compran, a propósito:
 ## Pruebas y verificaciones
 
 ```bash
-pnpm test        # 70 pruebas: dominio, agente (respuestas grabadas del LLM), base de datos, acciones
+pnpm test        # 88 pruebas: dominio, agente (respuestas grabadas del LLM), base de datos, acciones
 pnpm lint        # Biome
 pnpm typecheck
 pnpm build
 pnpm eval        # opcional: llama al modelo real y comprueba los totales de arriba (requiere clave)
+pnpm eval --runs 10   # lo repite; muestra cuántas veces acierta, qué cambió y los tokens por corrida
 ```
 
 Las pruebas nunca llaman al LLM. Las de base de datos corren contra un Postgres real (embebido en
@@ -92,7 +95,9 @@ aprobaciones simultáneas de la misma orden terminan con exactamente un éxito, 
 no se pueden modificar ni borrar.
 
 `pnpm record-fixtures` ejecuta el modelo real y reescribe las respuestas grabadas en
-`test/fixtures/llm/`; falla si los totales no coinciden con la tabla de arriba.
+`test/fixtures/llm/`; falla si los totales no coinciden con la tabla de arriba. El 2026-12-01 el
+modelo real dio los totales correctos en 25 de 25 corridas, con unos 10 s y 8 000 tokens por
+corrida.
 
 ## Estructura del proyecto
 
