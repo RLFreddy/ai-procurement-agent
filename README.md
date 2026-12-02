@@ -89,7 +89,7 @@ Not bought, on purpose:
 ## Tests and checks
 
 ```bash
-pnpm test        # 149 tests: domain, agent (recorded LLM answers), database, actions
+pnpm test        # 151 tests: domain, agent (recorded LLM answers), database, actions
 pnpm lint        # Biome
 pnpm typecheck
 pnpm build

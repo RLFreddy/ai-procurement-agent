@@ -1,7 +1,7 @@
 "use client";
 
 import { Loader2Icon, PlayIcon, UploadIcon, XIcon } from "lucide-react";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { toast } from "sonner";
 import { runAnalysisAction } from "@/app/actions";
 import { Button } from "@/components/ui/button";
@@ -12,11 +12,22 @@ import { strings } from "@/ui/strings";
 export function RunPanel() {
   const [files, setFiles] = useState<File[]>([]);
   const [dragging, setDragging] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [seconds, setSeconds] = useState(0);
   const [pending, startTransition] = useTransition();
   const s = strings.upload;
 
+  // The analysis takes several seconds: count them so the wait is not a bare spinner.
+  useEffect(() => {
+    if (!pending) return;
+    const started = Date.now();
+    const timer = setInterval(() => setSeconds(Math.round((Date.now() - started) / 1000)), 1000);
+    return () => clearInterval(timer);
+  }, [pending]);
+
   // A new file replaces a loaded one with the same name. The server checks again.
   const add = async (added: File[]) => {
+    if (pending) return;
     const next = [...files.filter((f) => !added.some((a) => a.name === f.name)), ...added];
     const checked = readUploads(
       await Promise.all(
@@ -24,26 +35,29 @@ export function RunPanel() {
       ),
     );
     if (checked.ok) setFiles(next);
-    else toast.error(checked.error);
+    setError(checked.ok ? null : checked.error);
   };
 
-  const run = () =>
+  const run = () => {
+    setError(null);
+    setSeconds(0);
     startTransition(async () => {
       const formData = new FormData();
       for (const file of files) formData.append("files", file);
       const result = await runAnalysisAction(formData);
       if (result.ok) toast.success(strings.run.done);
-      else toast.error(result.error);
+      else setError(result.error);
     });
+  };
 
   return (
     <section className="space-y-3 rounded-lg border p-4">
       <div className="flex flex-wrap items-center gap-4">
         <label
-          className={`flex min-w-64 flex-1 cursor-pointer items-center gap-3 rounded-md border border-dashed px-4 py-3 text-sm ${dragging ? "border-primary bg-muted" : ""}`}
+          className={`flex min-w-64 flex-1 items-center gap-3 rounded-md border border-dashed px-4 py-3 text-sm has-focus-visible:border-ring has-focus-visible:ring-3 has-focus-visible:ring-ring/50 ${pending ? "opacity-50" : "cursor-pointer"} ${dragging ? "border-primary bg-muted" : ""}`}
           onDragOver={(event) => {
             event.preventDefault();
-            setDragging(true);
+            setDragging(!pending);
           }}
           onDragLeave={() => setDragging(false)}
           onDrop={(event) => {
@@ -61,6 +75,7 @@ export function RunPanel() {
             multiple
             accept=".csv,.txt"
             className="sr-only"
+            disabled={pending}
             onChange={(event) => {
               void add([...(event.target.files ?? [])]);
               event.target.value = "";
@@ -72,6 +87,19 @@ export function RunPanel() {
           {pending ? strings.run.running : strings.run.button}
         </Button>
       </div>
+      {error && (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
+      {pending && (
+        <p className="text-sm text-muted-foreground">
+          <span role="status">{strings.run.progress}</span>{" "}
+          <span aria-hidden="true" className="tabular-nums">
+            · {strings.run.elapsed(seconds)}
+          </span>
+        </p>
+      )}
       {files.length === 0 ? (
         <p className="text-xs text-muted-foreground">{s.hint}</p>
       ) : (
@@ -88,6 +116,7 @@ export function RunPanel() {
                   variant="ghost"
                   size="icon-xs"
                   aria-label={s.remove(file.name)}
+                  disabled={pending}
                   onClick={() => setFiles(files.filter((f) => f !== file))}
                 >
                   <XIcon />

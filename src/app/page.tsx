@@ -6,8 +6,10 @@ import { OffersTable } from "@/components/offers-table";
 import { OrderCard } from "@/components/order-card";
 import { Proposal } from "@/components/proposal";
 import { RunPanel } from "@/components/run-panel";
+import { RunSummary } from "@/components/run-summary";
 import { db } from "@/db/client";
 import { getLatestRun } from "@/db/queries";
+import { summarizeRun } from "@/domain/summary";
 import { formatDateTime, strings } from "@/ui/strings";
 
 type StoredResult = Omit<AnalysisResult, "inputHash" | "orders" | "inputs"> & {
@@ -40,6 +42,8 @@ async function LatestRun() {
         {strings.run.lastRun}: {formatDateTime(latest.run.createdAt)} · {strings.run.model}:{" "}
         {latest.run.model}
       </p>
+
+      <RunSummary summary={summarizeRun(result.plans, latest.orders)} />
 
       {result.warnings.length > 0 && (
         <div className="rounded-lg border border-destructive/40 bg-destructive/5 p-4 text-sm">

@@ -38,7 +38,7 @@ function OfferRow({
       <TableCell className="max-w-72 whitespace-normal">
         {line.description}
         <details className="mt-1 text-xs text-muted-foreground">
-          <summary className="cursor-pointer select-none">{s.details}</summary>
+          <summary className="cursor-pointer py-1 select-none">{s.details}</summary>
           {match && (
             <p className="mt-1">
               <span className="font-medium">{s.reason}:</span> {match.reason}

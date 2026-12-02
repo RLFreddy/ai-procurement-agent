@@ -15,6 +15,9 @@ export const strings = {
   run: {
     button: "Ejecutar análisis",
     running: "Analizando cotizaciones…",
+    progress:
+      "La IA lee las cotizaciones y el código calcula la compra. Suele tardar menos de 20 segundos.",
+    elapsed: (seconds: number) => `${seconds} s`,
     done: "Análisis listo",
     lastRun: "Último análisis",
     model: "Modelo",
@@ -29,6 +32,12 @@ export const strings = {
     ready: "Archivos cargados para el próximo análisis",
     remove: (name: string) => `Quitar ${name}`,
     size: (bytes: number) => `${(bytes / 1000).toFixed(1)} KB`,
+  },
+  summary: {
+    covered: "Productos cubiertos",
+    toDecide: "Órdenes por decidir",
+    total: "Total de las órdenes, con IGV",
+    outOf: (n: number, total: number) => `${n} de ${total}`,
   },
   inputs: {
     title: "1. Archivos leídos",

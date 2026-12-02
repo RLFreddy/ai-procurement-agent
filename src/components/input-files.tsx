@@ -22,7 +22,7 @@ export function InputFiles({ inputs, suppliers }: { inputs: InputFile[]; supplie
             </span>
           </div>
           <details className="mt-1 text-xs text-muted-foreground">
-            <summary className="cursor-pointer">{s.show}</summary>
+            <summary className="cursor-pointer py-1">{s.show}</summary>
             <pre className="mt-2 overflow-x-auto rounded-md bg-muted p-3 font-mono whitespace-pre-wrap">
               {file.text.trim()}
             </pre>
