@@ -7,7 +7,7 @@ const normalizeSpace = (text: string) => text.replace(/\s+/g, " ").trim();
 
 /**
  * Every number a person could read in `text`. Generous on purpose: "15.50,500" (a CSV row)
- * yields 15.5 and 500, "17,70" yields 17.7 (decimal comma), "1,234.50" yields 1234.5.
+ * yields 15.5 and 500, "17,70" yields 17.7 (decimal comma), "1,234.50" and "1 234,50" yield 1234.5.
  */
 export function numbersIn(text: string): number[] {
   const found = new Set<number>();
@@ -15,7 +15,12 @@ export function numbersIn(text: string): number[] {
     const n = Number(value);
     if (value !== "" && Number.isFinite(n)) found.add(n);
   };
-  for (const token of text.replace(/S\//g, " ").match(/\d+(?:[.,]\d+)*/g) ?? []) {
+  const cleaned = text.replace(/S\//g, " ");
+  // "1 216,00": a space as thousands separator (SI style), read as one more candidate.
+  const joined = cleaned
+    .match(/\b\d{1,3}(?: \d{3})+(?:[.,]\d+)?\b/g)
+    ?.map((t) => t.replace(/ /g, ""));
+  for (const token of [...(cleaned.match(/\d+(?:[.,]\d+)*/g) ?? []), ...(joined ?? [])]) {
     for (const part of token.split(",")) add(part);
     if (/^\d+,\d{1,2}$/.test(token)) add(token.replace(",", "."));
     if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(token)) add(token.replace(/,/g, ""));

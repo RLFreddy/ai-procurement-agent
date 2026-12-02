@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { checkGrounding } from "@/agent/grounding";
+import { checkGrounding, numbersIn } from "@/agent/grounding";
 import { caseQuoteLines } from "../fixtures/quote-lines";
 import { quoteLine } from "../helpers/quote-line";
 
@@ -63,5 +63,19 @@ describe("checkGrounding", () => {
   it("rejects a pack size that is not in the citation", () => {
     const result = checkGrounding({ ...byId("C-0"), packSize: 12 }, raw.C);
     expect(!result.ok && result.reason).toMatch(/presentación/);
+  });
+});
+
+describe("numbersIn", () => {
+  it.each([
+    ["S/ 1,216.00", 1216],
+    ["S/. 15.50", 15.5],
+    ["1.216,00", 1216],
+    ["17,70", 17.7],
+    ["PEN 1,250.50", 1250.5],
+    ["S/ 12,345,678.90", 12345678.9],
+    ["S/ 1 216,00", 1216],
+  ])("reads %s as %d", (text, value) => {
+    expect(numbersIn(text)).toContain(value);
   });
 });
