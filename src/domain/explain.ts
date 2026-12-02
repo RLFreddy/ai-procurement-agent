@@ -28,12 +28,9 @@ export function explainItem(plan: ItemPlan, notChosen: { offer: Offer; match: Ma
       packSize === 1
         ? `${a.units} ${unit.many}`
         : `${a.packs} × ${packSize} = ${a.units} ${unit.many}`;
-    const stock =
-      stockPacks === null
-        ? " (stock no indicado)"
-        : a.packs === stockPacks
-          ? " (todo su stock disponible)"
-          : "";
+    let stock = "";
+    if (stockPacks === null) stock = " (stock no indicado)";
+    else if (a.packs === stockPacks) stock = " (todo su stock disponible)";
     parts.push(
       `${a.offer.supplierId}: ${amount} a ${formatPen(unitPriceCents(a.offer))} por ${unit.one} sin IGV${stock}.`,
     );

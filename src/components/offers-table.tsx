@@ -7,7 +7,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { formatPen } from "@/domain/money";
+import { formatPen, toCents } from "@/domain/money";
 import { toOffer, unitPriceCents } from "@/domain/pricing";
 import type { Match, QuoteLine, RequestItem, Supplier, Verdict } from "@/domain/types";
 import { groupLines } from "@/ui/group-lines";
@@ -48,7 +48,7 @@ function OfferRow({
         </details>
       </TableCell>
       <TableCell className="whitespace-nowrap">
-        S/ {line.price.toFixed(2)}
+        {formatPen(toCents(line.price))}
         {s.perPack(line.packSize)}
         <div className="text-xs text-muted-foreground">
           {line.includesIgv ? s.withIgv : s.withoutIgv}

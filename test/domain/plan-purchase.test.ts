@@ -85,3 +85,21 @@ describe("planPurchase with doubtful lines", () => {
     expect(markers?.totalCents).toBe(30000);
   });
 });
+
+describe("planPurchase stock notes", () => {
+  const text = run().explanations;
+
+  it("says when a supplier's whole stock is bought", () => {
+    expect(text["SOL-001"]).toContain(
+      "B: 120 paquetes a S/ 15.00 por paquete sin IGV (todo su stock disponible).",
+    );
+  });
+
+  it("says when a supplier gave no stock", () => {
+    expect(text["SOL-004"]).toContain("C: 50 kg a S/ 4.30 por kg sin IGV (stock no indicado).");
+  });
+
+  it("adds no note when only part of the stock is bought", () => {
+    expect(text["SOL-003"]).toContain("B: 20 unidades a S/ 7.50 por unidad sin IGV.");
+  });
+});

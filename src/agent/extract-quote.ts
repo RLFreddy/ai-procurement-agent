@@ -12,7 +12,7 @@ export const MAX_RETRIES = 2;
 /** A money amount written in the text ("S/ 152.00", "US$ 10"). Such a line cannot be "not an offer". */
 const WRITTEN_PRICE = /(S\/|US\$|\$)\s*\d/;
 
-type Offer = z.infer<ReturnType<typeof extractionSchema>>["entries"][number]["offer"];
+type ExtractedOffer = z.infer<ReturnType<typeof extractionSchema>>["entries"][number]["offer"];
 type Checked = { ok: true; line: QuoteLine | null } | { ok: false; problem: string };
 
 /**
@@ -76,7 +76,7 @@ export async function extractQuote(
 }
 
 function checkOffer(
-  offer: Offer,
+  offer: ExtractedOffer,
   segment: Segment,
   index: number,
   input: { supplierId: SupplierId; rawText: string; isTable: boolean; request: RequestItem[] },
