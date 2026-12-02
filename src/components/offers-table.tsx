@@ -10,6 +10,7 @@ import {
 import { formatPen } from "@/domain/money";
 import { toOffer, unitPriceCents } from "@/domain/pricing";
 import type { Match, QuoteLine, RequestItem, Supplier, Verdict } from "@/domain/types";
+import { groupLines } from "@/ui/group-lines";
 import { strings, UNIT_LABELS } from "@/ui/strings";
 
 const VERDICT_VARIANT: Record<Verdict, "default" | "destructive" | "outline"> = {
@@ -98,12 +99,12 @@ export function OffersTable(props: {
 }) {
   const supplierById = new Map(props.suppliers.map((s) => [s.id, s]));
   const matchByLine = new Map(props.matches.map((m) => [m.lineId, m]));
-  const unmatched = props.lines.filter((l) => l.requestItemId === null);
+  const { byItem, unmatched } = groupLines(props.request, props.lines, props.matches);
 
   return (
     <div className="space-y-6">
       {props.request.map((item) => {
-        const lines = props.lines.filter((l) => l.requestItemId === item.id);
+        const lines = byItem.get(item.id) ?? [];
         return (
           <div key={item.id}>
             <h3 className="font-medium">

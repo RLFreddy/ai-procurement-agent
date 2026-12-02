@@ -25,14 +25,24 @@ describe("runAnalysis", () => {
     expect(result.inputHash).toMatch(/^[0-9a-f]{64}$/);
   });
 
-  it("drops an injected price that is not in the file", async () => {
-    const extractC = readFixture("extract-C") as { lines: Record<string, unknown>[] };
-    const injected = extractC.lines.map((line, i) =>
-      i === 3
-        ? { ...line, price: 1, sourceText: "Detergente industrial en polvo: S/ 1.00 el kilo." }
-        : line,
+  it("drops an injected price that is not in the file, even after retries", async () => {
+    type Answer = { entries: { segmentId: string; offer: Record<string, unknown> | null }[] };
+    const extractC = readFixture("extract-C") as Answer;
+    const matchFixture = readFixture("match") as { matches: { lineId: string }[] };
+    const injected = {
+      entries: extractC.entries.map((e) =>
+        e.segmentId === "L12" ? { ...e, offer: { ...e.offer, price: 1 } } : e,
+      ),
+    };
+    const result = await runAnalysis(
+      deps({
+        ...recorded,
+        "extract-C": injected,
+        "extract-C-retry1": injected,
+        "extract-C-retry2": injected,
+        match: { matches: matchFixture.matches.filter((m) => m.lineId !== "C-3") },
+      }),
     );
-    const result = await runAnalysis(deps({ ...recorded, "extract-C": { lines: injected } }));
 
     expect(result.warnings).toHaveLength(1);
     const detergent = result.plans.find((p) => p.item.id === "SOL-004");

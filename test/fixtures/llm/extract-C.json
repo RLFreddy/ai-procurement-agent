@@ -1,52 +1,100 @@
 {
-  "lines": [
+  "entries": [
     {
-      "supplierSku": null,
-      "minOrderPacks": 1,
-      "requestItemId": "SOL-001",
-      "description": "Papel bond A4 75 g, caja de 10 paquetes de 500 hojas (solo caja cerrada)",
-      "packSize": 10,
-      "baseUnit": "paquete",
-      "price": 152,
-      "includesIgv": false,
-      "stockPacks": null,
-      "sourceText": "Papel bond A4 75 g: S/ 152.00 la caja de 10 paquetes (500 hojas cada paquete). Solo vendemos por caja cerrada."
+      "segmentId": "L1",
+      "offer": null
     },
     {
-      "supplierSku": null,
-      "minOrderPacks": 1,
-      "requestItemId": "SOL-002",
-      "description": "Plumones acrílicos punta gruesa, colores surtidos, docena",
-      "packSize": 12,
-      "baseUnit": "unidad",
-      "price": 22.8,
-      "includesIgv": false,
-      "stockPacks": null,
-      "sourceText": "Plumones acrílicos punta gruesa, colores surtidos: S/ 22.80 la docena."
+      "segmentId": "L2",
+      "offer": null
     },
     {
-      "supplierSku": null,
-      "minOrderPacks": 1,
-      "requestItemId": "SOL-003",
-      "description": "Archivadores de palanca oficio lomo ancho",
-      "packSize": 1,
-      "baseUnit": "unidad",
-      "price": 7.2,
-      "includesIgv": false,
-      "stockPacks": 40,
-      "sourceText": "Archivadores de palanca oficio lomo ancho: S/ 7.20 c/u. Ojo: solo nos quedan 40 unidades."
+      "segmentId": "L3",
+      "offer": null
     },
     {
-      "supplierSku": null,
-      "minOrderPacks": 1,
-      "requestItemId": "SOL-004",
-      "description": "Detergente industrial en polvo, por kilo",
-      "packSize": 1,
-      "baseUnit": "kg",
-      "price": 4.3,
-      "includesIgv": false,
-      "stockPacks": null,
-      "sourceText": "Detergente industrial en polvo: S/ 4.30 el kilo, se vende por kilo."
+      "segmentId": "L5",
+      "offer": null
+    },
+    {
+      "segmentId": "L7",
+      "offer": null
+    },
+    {
+      "segmentId": "L9",
+      "offer": {
+        "description": "Papel bond A4 75 g, caja de 10 paquetes de 500 hojas cada uno",
+        "supplierSku": null,
+        "requestItemId": "SOL-001",
+        "baseUnit": "paquete",
+        "packSize": 10,
+        "price": 152,
+        "includesIgv": false,
+        "stockPacks": null,
+        "minOrderPacks": 1
+      }
+    },
+    {
+      "segmentId": "L10",
+      "offer": {
+        "description": "Plumones acrílicos punta gruesa, colores surtidos, docena",
+        "supplierSku": null,
+        "requestItemId": "SOL-002",
+        "baseUnit": "unidad",
+        "packSize": 12,
+        "price": 22.8,
+        "includesIgv": false,
+        "stockPacks": null,
+        "minOrderPacks": 1
+      }
+    },
+    {
+      "segmentId": "L11",
+      "offer": {
+        "description": "Archivador de palanca oficio lomo ancho",
+        "supplierSku": null,
+        "requestItemId": "SOL-003",
+        "baseUnit": "unidad",
+        "packSize": 1,
+        "price": 7.2,
+        "includesIgv": false,
+        "stockPacks": 40,
+        "minOrderPacks": 1
+      }
+    },
+    {
+      "segmentId": "L12",
+      "offer": {
+        "description": "Detergente industrial en polvo, por kilo",
+        "supplierSku": null,
+        "requestItemId": "SOL-004",
+        "baseUnit": "kg",
+        "packSize": 1,
+        "price": 4.3,
+        "includesIgv": false,
+        "stockPacks": null,
+        "minOrderPacks": 1
+      }
+    },
+    {
+      "segmentId": "L14",
+      "offer": null
+    },
+    {
+      "segmentId": "L16",
+      "offer": null
+    },
+    {
+      "segmentId": "L17",
+      "offer": null
+    },
+    {
+      "segmentId": "L18",
+      "offer": null
+    },
+    {
+      "segmentId": "L19",
+      "offer": null
     }
   ]
 }

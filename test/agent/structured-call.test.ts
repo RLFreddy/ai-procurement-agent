@@ -48,6 +48,20 @@ describe("createStructuredCall", () => {
     expect(await call(request)).toEqual({ text: "hola" });
   });
 
+  it("reports the tokens of each model call, to measure cost", async () => {
+    const { model } = mockModel(['{"text":"hola"}']);
+    const usage: { name: string; inputTokens?: number; outputTokens?: number }[] = [];
+    const call = createStructuredCall({
+      apiKey: "k",
+      model: "m",
+      languageModel: model,
+      onUsage: (name, u) =>
+        usage.push({ name, inputTokens: u.inputTokens, outputTokens: u.outputTokens }),
+    });
+    await call(request);
+    expect(usage).toEqual([{ name: "greeting", inputTokens: 1, outputTokens: 1 }]);
+  });
+
   it("serves a repeated request from the cache", async () => {
     const { model, calls } = mockModel(['{"text":"hola"}']);
     const cache = memoryCache();

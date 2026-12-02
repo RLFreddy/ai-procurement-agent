@@ -31,7 +31,7 @@ export type AnalysisResult = {
   plans: ItemPlan[];
   explanations: Record<string, string>;
   orders: PurchaseOrder[];
-  /** Lines dropped during extraction, in Spanish. */
+  /** Quote lines that could not be read, in Spanish. */
   warnings: string[];
 };
 
@@ -80,7 +80,12 @@ export async function runAnalysis(deps: AnalysisDeps): Promise<AnalysisResult> {
 
   const extracted = await Promise.all(
     supplierIds.map((supplierId, i) =>
-      extractQuote(deps.call, { supplierId, rawText: quotes[i], request }),
+      extractQuote(deps.call, {
+        supplierId,
+        rawText: quotes[i],
+        isTable: DATA_FILES.quotes[supplierId].endsWith(".csv"),
+        request,
+      }),
     ),
   );
   const lines = extracted.flatMap((e) => e.lines);

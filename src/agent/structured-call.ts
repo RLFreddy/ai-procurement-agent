@@ -1,7 +1,13 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { createOpenRouter } from "@openrouter/ai-sdk-provider";
-import { generateText, type LanguageModel, NoObjectGeneratedError, Output } from "ai";
+import {
+  generateText,
+  type LanguageModel,
+  type LanguageModelUsage,
+  NoObjectGeneratedError,
+  Output,
+} from "ai";
 import type { z } from "zod";
 import { PROMPT_VERSION } from "./prompts";
 
@@ -26,12 +32,17 @@ export function createStructuredCall(options: {
   cache?: LlmCache;
   /** Tests pass a mock model; otherwise OpenRouter is used. */
   languageModel?: LanguageModel;
+  /** Called after every model call (not for cache hits), to measure tokens and cost. */
+  onUsage?: (name: string, usage: LanguageModelUsage) => void;
 }): StructuredCall {
   const model =
     options.languageModel ??
     createOpenRouter({ apiKey: options.apiKey, compatibility: "strict" })(options.model, {
       // Only route to providers that honor the JSON schema (strict by default in this provider).
       provider: { require_parameters: true },
+      // Reading and labeling need no long reasoning: measured on the sample files, reasoning was
+      // 88 % of the output tokens and made each run 6× more expensive and 2× slower.
+      reasoning: { effort: "none" },
     });
 
   return async <T>({ name, system, prompt, schema }: StructuredRequest<T>): Promise<T> => {
@@ -46,13 +57,14 @@ export function createStructuredCall(options: {
     }
 
     const generate = async () => {
-      const { output } = await generateText({
+      const { output, usage } = await generateText({
         model,
         system,
         prompt,
         temperature: 0,
         output: Output.object({ name, schema }),
       });
+      options.onUsage?.(name, usage);
       return output as T;
     };
 

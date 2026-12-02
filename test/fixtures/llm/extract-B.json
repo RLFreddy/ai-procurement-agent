@@ -1,64 +1,78 @@
 {
-  "lines": [
+  "entries": [
     {
-      "supplierSku": "1",
-      "minOrderPacks": 1,
-      "requestItemId": "SOL-001",
-      "description": "Hojas bond tamaño A4 de 75 g/m2, paquete 500 hojas",
-      "packSize": 1,
-      "baseUnit": "paquete",
-      "price": 17.7,
-      "includesIgv": true,
-      "stockPacks": 120,
-      "sourceText": "1;Hojas bond tamaño A4 de 75 g/m2;paquete 500 hojas;17,70;120"
+      "segmentId": "L1",
+      "offer": null
     },
     {
-      "supplierSku": "2",
-      "minOrderPacks": 1,
-      "requestItemId": "SOL-002",
-      "description": "Plumón pizarra acrílica gruesa colores surtidos, paquete x 4",
-      "packSize": 4,
-      "baseUnit": "unidad",
-      "price": 8.26,
-      "includesIgv": true,
-      "stockPacks": 50,
-      "sourceText": "2;Plumón pizarra acrílica gruesa colores surtidos;paquete x 4;8,26;50"
+      "segmentId": "L2",
+      "offer": {
+        "description": "Hojas bond tamaño A4 de 75 g/m2, paquete 500 hojas",
+        "supplierSku": "1",
+        "requestItemId": "SOL-001",
+        "baseUnit": "paquete",
+        "packSize": 1,
+        "price": 17.7,
+        "includesIgv": true,
+        "stockPacks": 120,
+        "minOrderPacks": 1
+      }
     },
     {
-      "supplierSku": "3",
-      "minOrderPacks": 1,
-      "requestItemId": "SOL-002",
-      "description": "Plumón permanente punta gruesa surtido, paquete x 4",
-      "packSize": 4,
-      "baseUnit": "unidad",
-      "price": 6.49,
-      "includesIgv": true,
-      "stockPacks": 80,
-      "sourceText": "3;Plumón permanente punta gruesa surtido;paquete x 4;6,49;80"
+      "segmentId": "L3",
+      "offer": {
+        "description": "Plumón pizarra acrílica gruesa colores surtidos, paquete x 4",
+        "supplierSku": "2",
+        "requestItemId": "SOL-002",
+        "baseUnit": "unidad",
+        "packSize": 4,
+        "price": 8.26,
+        "includesIgv": true,
+        "stockPacks": 50,
+        "minOrderPacks": 1
+      }
     },
     {
-      "supplierSku": "4",
-      "minOrderPacks": 1,
-      "requestItemId": "SOL-003",
-      "description": "Archivador de palanca oficio lomo ancho",
-      "packSize": 1,
-      "baseUnit": "unidad",
-      "price": 8.85,
-      "includesIgv": true,
-      "stockPacks": 100,
-      "sourceText": "4;Archivador de palanca oficio lomo ancho;unidad;8,85;100"
+      "segmentId": "L4",
+      "offer": {
+        "description": "Plumón permanente punta gruesa surtido, paquete x 4",
+        "supplierSku": "3",
+        "requestItemId": null,
+        "baseUnit": "unidad",
+        "packSize": 4,
+        "price": 6.49,
+        "includesIgv": true,
+        "stockPacks": 80,
+        "minOrderPacks": 1
+      }
     },
     {
-      "supplierSku": "5",
-      "minOrderPacks": 1,
-      "requestItemId": "SOL-004",
-      "description": "Detergente en polvo uso industrial, saco 25 kg",
-      "packSize": 25,
-      "baseUnit": "kg",
-      "price": 135.7,
-      "includesIgv": true,
-      "stockPacks": 10,
-      "sourceText": "5;Detergente en polvo uso industrial;saco 25 kg;135,70;10"
+      "segmentId": "L5",
+      "offer": {
+        "description": "Archivador de palanca oficio lomo ancho, unidad",
+        "supplierSku": "4",
+        "requestItemId": "SOL-003",
+        "baseUnit": "unidad",
+        "packSize": 1,
+        "price": 8.85,
+        "includesIgv": true,
+        "stockPacks": 100,
+        "minOrderPacks": 1
+      }
+    },
+    {
+      "segmentId": "L6",
+      "offer": {
+        "description": "Detergente en polvo uso industrial, saco 25 kg",
+        "supplierSku": "5",
+        "requestItemId": "SOL-004",
+        "baseUnit": "kg",
+        "packSize": 25,
+        "price": 135.7,
+        "includesIgv": true,
+        "stockPacks": 10,
+        "minOrderPacks": 1
+      }
     }
   ]
 }

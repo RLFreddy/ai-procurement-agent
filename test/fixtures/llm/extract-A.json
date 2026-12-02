@@ -1,64 +1,78 @@
 {
-  "lines": [
+  "entries": [
     {
-      "supplierSku": "PA-101",
-      "minOrderPacks": 1,
-      "requestItemId": "SOL-001",
-      "description": "Papel A4 75gr resma 500 hojas",
-      "packSize": 1,
-      "baseUnit": "paquete",
-      "price": 15.5,
-      "includesIgv": false,
-      "stockPacks": 500,
-      "sourceText": "PA-101,Papel A4 75gr resma 500 hojas,resma,15.50,500"
+      "segmentId": "L1",
+      "offer": null
     },
     {
-      "supplierSku": "PA-102",
-      "minOrderPacks": 1,
-      "requestItemId": "SOL-001",
-      "description": "Papel A4 70gr resma 500 hojas",
-      "packSize": 1,
-      "baseUnit": "paquete",
-      "price": 13.9,
-      "includesIgv": false,
-      "stockPacks": 800,
-      "sourceText": "PA-102,Papel A4 70gr resma 500 hojas,resma,13.90,800"
+      "segmentId": "L2",
+      "offer": {
+        "description": "Papel A4 75gr resma 500 hojas",
+        "supplierSku": "PA-101",
+        "requestItemId": "SOL-001",
+        "baseUnit": "paquete",
+        "packSize": 1,
+        "price": 15.5,
+        "includesIgv": false,
+        "stockPacks": 500,
+        "minOrderPacks": 1
+      }
     },
     {
-      "supplierSku": "PA-205",
-      "minOrderPacks": 1,
-      "requestItemId": "SOL-002",
-      "description": "Marcador acrílico punta gruesa caja x12 surtido",
-      "packSize": 12,
-      "baseUnit": "unidad",
-      "price": 30,
-      "includesIgv": false,
-      "stockPacks": 40,
-      "sourceText": "PA-205,Marcador acrílico punta gruesa caja x12 surtido,caja x 12,30.00,40"
+      "segmentId": "L3",
+      "offer": {
+        "description": "Papel A4 70gr resma 500 hojas",
+        "supplierSku": "PA-102",
+        "requestItemId": "SOL-001",
+        "baseUnit": "paquete",
+        "packSize": 1,
+        "price": 13.9,
+        "includesIgv": false,
+        "stockPacks": 800,
+        "minOrderPacks": 1
+      }
     },
     {
-      "supplierSku": "PA-310",
-      "minOrderPacks": 1,
-      "requestItemId": "SOL-003",
-      "description": "Archivador palanca lomo ancho oficio",
-      "packSize": 1,
-      "baseUnit": "unidad",
-      "price": 7.8,
-      "includesIgv": false,
-      "stockPacks": 300,
-      "sourceText": "PA-310,Archivador palanca lomo ancho oficio,unidad,7.80,300"
+      "segmentId": "L4",
+      "offer": {
+        "description": "Marcador acrílico punta gruesa caja x12 surtido",
+        "supplierSku": "PA-205",
+        "requestItemId": "SOL-002",
+        "baseUnit": "unidad",
+        "packSize": 12,
+        "price": 30,
+        "includesIgv": false,
+        "stockPacks": 40,
+        "minOrderPacks": 1
+      }
     },
     {
-      "supplierSku": "PA-420",
-      "minOrderPacks": 1,
-      "requestItemId": "SOL-004",
-      "description": "Detergente industrial polvo bolsa 15 kg",
-      "packSize": 15,
-      "baseUnit": "kg",
-      "price": 66,
-      "includesIgv": false,
-      "stockPacks": 20,
-      "sourceText": "PA-420,Detergente industrial polvo bolsa 15 kg,bolsa de 15 kg,66.00,20"
+      "segmentId": "L5",
+      "offer": {
+        "description": "Archivador palanca lomo ancho oficio",
+        "supplierSku": "PA-310",
+        "requestItemId": "SOL-003",
+        "baseUnit": "unidad",
+        "packSize": 1,
+        "price": 7.8,
+        "includesIgv": false,
+        "stockPacks": 300,
+        "minOrderPacks": 1
+      }
+    },
+    {
+      "segmentId": "L6",
+      "offer": {
+        "description": "Detergente industrial polvo bolsa 15 kg",
+        "supplierSku": "PA-420",
+        "requestItemId": "SOL-004",
+        "baseUnit": "kg",
+        "packSize": 15,
+        "price": 66,
+        "includesIgv": false,
+        "stockPacks": 20,
+        "minOrderPacks": 1
+      }
     }
   ]
 }

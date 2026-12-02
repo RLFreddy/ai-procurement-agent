@@ -7,7 +7,16 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!src/components/ui", "!drizzle", "!data", "!docs"]
+    "includes": [
+      "src/**",
+      "!src/components/ui",
+      "test/**",
+      "scripts/**",
+      ".github/**",
+      "*.ts",
+      "*.json",
+      "*.md"
+    ]
   },
   "formatter": {
     "enabled": true,
