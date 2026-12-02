@@ -10,7 +10,6 @@ const EnvSchema = z.object({
   OPENROUTER_API_KEY: optionalSecret,
   AI_MODEL: z.string().trim().min(1).default("deepseek/deepseek-v4.1-flash-1017"),
   DATABASE_URL: z.url().default("postgres://postgres:postgres@localhost:5433/procurement"),
-  SMTP_URL: optionalSecret,
 });
 
 export type Env = z.infer<typeof EnvSchema>;

@@ -16,7 +16,6 @@ next-env.d.ts
 
 # local data and generated files
 /.pgdata/
-/outbox/
 
 # env files (only the example is committed)
 .env
