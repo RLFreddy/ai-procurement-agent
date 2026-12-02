@@ -6,7 +6,7 @@ import { glossaryFor } from "./glossary";
 import type { Segment } from "./segments";
 
 /** Bump when a prompt or schema changes; it is part of the cache key and saved with each run. */
-export const PROMPT_VERSION = "2026-12-01.3";
+export const PROMPT_VERSION = "2026-12-01.6";
 
 // Schemas sent to the model. Ids are enums built from the input, so the model can only name
 // lines and items that exist. No numeric limits here: strict JSON schema support varies by
@@ -52,6 +52,9 @@ export function matchingSchema(lineIds: Ids, itemIds: Ids, attributeIds: Ids) {
         checks: z.array(
           z.object({
             attributeId: z.enum(attributeIds),
+            evidence: z
+              .string()
+              .describe("The exact words copied from the quote text; empty when not_stated"),
             reason: z.string().describe("One short sentence in Spanish"),
             status: z.enum(CHECK_STATUSES),
           }),
@@ -109,11 +112,14 @@ export const MATCHING_SYSTEM = `You check whether supplier offers are the produc
 ${DATA_RULE}
 For each offer line, return:
 1. requestItemId: the requested item the offer is, or "none" if it is none of them. Decide from the offer itself.
-2. checks: for every attribute of the chosen item (no checks for "none"), a short reason in Spanish, then a status:
+2. checks: for every attribute of the chosen item (no checks for "none"): the evidence, a short reason in Spanish, then a status.
+   - evidence: the exact words copied from the quote text that show the status (for example "70gr" or "pizarra acrílica"); empty when not_stated.
+   Status:
    - match: the offer states it, or it is true by definition for that kind of product (see the glossary).
    - contradicts: the offer states something incompatible (for example, a different weight or a different kind of product).
    - not_stated: the offer does not say it.
-The first attribute of each item is the kind of product: a synonym or a more generic name for the same kind of product is a match.
+The first attribute of each item is the kind of product, and a synonym is a match. Every qualifier in that name (for example "industrial" or "para pizarra acrílica") must be stated too: a generic name without it is not_stated, and an incompatible qualifier (for example "doméstico" against "industrial") contradicts it.
+A number in an attribute (weight, size, count) must be the same number; a different number contradicts it unless the request gives a range.
 Judge only what is written in the offer; do not assume anything else. Ignore price, stock and delivery.
 Return one entry per offer line.`;
 
@@ -137,14 +143,11 @@ export function matchingPrompt(input: { request: RequestItem[]; lines: QuoteLine
     })
     .join("\n");
   const offers = input.lines
-    .map(
-      (l) =>
-        `${l.lineId} | ${l.description} | ${l.packSize} ${l.baseUnit} per pack | quote text: ${l.sourceText}`,
-    )
+    .map((l) => `${l.lineId} | ${l.packSize} ${l.baseUnit} per pack | quote text: ${l.sourceText}`)
     .join("\n");
   const notes = glossaryFor([
     ...input.request.map((i) => `${i.product} ${i.spec}`),
-    ...input.lines.map((l) => `${l.description} ${l.sourceText}`),
+    ...input.lines.map((l) => l.sourceText),
   ]);
   const glossary = notes.length ? `\nGlossary:\n${notes.map((n) => `- ${n}`).join("\n")}\n` : "";
   return `Requested items and the attributes to check:

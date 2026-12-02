@@ -1,4 +1,5 @@
 import "server-only";
+import { normalizeText } from "./text";
 
 /**
  * Business vocabulary for the equivalence judge, kept as data. Each note is added to the prompt
@@ -17,6 +18,18 @@ export const GLOSSARY: { terms: string[]; note: string }[] = [
       '"Acrílico" alone, without saying it is for a whiteboard, does not say it is a whiteboard marker.',
   },
   {
+    terms: ["permanente"],
+    note: 'A permanent marker ("permanente") is not dry-erase and is not a whiteboard marker.',
+  },
+  {
+    terms: ["pintura", "paint"],
+    note: 'A paint marker ("marcador de pintura", often called "acrílico") is not a whiteboard marker.',
+  },
+  {
+    terms: ["domestico", "hogar"],
+    note: 'A household detergent ("uso doméstico", "hogar") is not an industrial detergent.',
+  },
+  {
     terms: ["bond", "papel", "hojas"],
     note: '"Hojas bond" and "papel bond" are the same product. Plain A4 office paper of 75 g sold in packs or reams of 500 sheets is bond paper.',
   },
@@ -26,15 +39,9 @@ export const GLOSSARY: { terms: string[]; note: string }[] = [
   },
 ];
 
-const normalize = (text: string) =>
-  text
-    .normalize("NFD")
-    .replace(/\p{Diacritic}/gu, "")
-    .toLowerCase();
-
 /** The glossary notes that apply to these texts. */
 export function glossaryFor(texts: string[]): string[] {
-  const haystack = normalize(texts.join("\n"));
+  const haystack = normalizeText(texts.join("\n"));
   return GLOSSARY.filter((entry) => entry.terms.some((term) => haystack.includes(term))).map(
     (entry) => entry.note,
   );

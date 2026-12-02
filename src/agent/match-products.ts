@@ -4,6 +4,7 @@ import type { Match, QuoteLine, RequestItem } from "@/domain/types";
 import { MAX_RETRIES } from "./extract-quote";
 import { MATCHING_SYSTEM, matchingPrompt, matchingSchema, requestAttributes } from "./prompts";
 import type { StructuredCall } from "./structured-call";
+import { normalizeText } from "./text";
 
 export { requestAttributes };
 
@@ -81,9 +82,15 @@ function decide(
     };
   }
 
+  // A match or contradiction counts only if its evidence is written in the supplier's own text;
+  // otherwise the model may have filled a gap, so the attribute is treated as not stated.
+  const quote = normalizeText(line.sourceText);
   const checks = (attributes.get(chosen) ?? []).map((attribute) => {
     const check = judgment.checks.find((c) => c.attributeId === attribute.id);
-    return { label: attribute.label, status: check?.status ?? "not_stated", reason: check?.reason };
+    const evidence = normalizeText(check?.evidence ?? "");
+    const grounded = evidence !== "" && quote.includes(evidence);
+    const status = check && check.status !== "not_stated" && grounded ? check.status : "not_stated";
+    return { label: attribute.label, status, reason: check?.reason };
   });
   const contradicted = checks.filter((c) => c.status === "contradicts");
   if (contradicted.length > 0) {

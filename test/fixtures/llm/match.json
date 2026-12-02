@@ -6,17 +6,20 @@
       "checks": [
         {
           "attributeId": "SOL-001.0",
-          "reason": "El texto de la oferta dice 'Papel A4 75gr resma 500 hojas', que es papel bond A4.",
+          "evidence": "Papel A4",
+          "reason": "El texto indica papel A4, que es papel bond.",
           "status": "match"
         },
         {
           "attributeId": "SOL-001.1",
-          "reason": "La oferta indica 75gr.",
+          "evidence": "75gr",
+          "reason": "El gramaje indicado es 75 g/m².",
           "status": "match"
         },
         {
           "attributeId": "SOL-001.2",
-          "reason": "La oferta indica resma de 500 hojas, y una resma son 500 hojas.",
+          "evidence": "resma 500 hojas",
+          "reason": "Una resma son 500 hojas, coincide con el paquete de 500 hojas.",
           "status": "match"
         }
       ]
@@ -27,17 +30,20 @@
       "checks": [
         {
           "attributeId": "SOL-001.0",
-          "reason": "El texto de la oferta dice 'Papel A4 70gr resma 500 hojas', que es papel bond A4.",
+          "evidence": "Papel A4",
+          "reason": "El texto indica papel A4, que es papel bond.",
           "status": "match"
         },
         {
           "attributeId": "SOL-001.1",
-          "reason": "La oferta indica 70gr, no 75 g/m².",
+          "evidence": "70gr",
+          "reason": "El gramaje es 70 g/m², no 75 g/m².",
           "status": "contradicts"
         },
         {
           "attributeId": "SOL-001.2",
-          "reason": "La oferta indica resma de 500 hojas, y una resma son 500 hojas.",
+          "evidence": "resma 500 hojas",
+          "reason": "Una resma son 500 hojas, coincide con el paquete de 500 hojas.",
           "status": "match"
         }
       ]
@@ -48,22 +54,26 @@
       "checks": [
         {
           "attributeId": "SOL-002.0",
-          "reason": "La oferta dice 'Marcador acrílico', sin indicar que sea para pizarra acrílica; 'acrílico' solo no acredita que sea plumón para pizarra.",
+          "evidence": "Marcador acrílico",
+          "reason": "Dice marcador acrílico, pero no especifica que sea para pizarra acrílica.",
           "status": "not_stated"
         },
         {
           "attributeId": "SOL-002.1",
-          "reason": "La oferta indica punta gruesa.",
+          "evidence": "punta gruesa",
+          "reason": "Indica punta gruesa.",
           "status": "match"
         },
         {
           "attributeId": "SOL-002.2",
-          "reason": "No se indica que sea borrable en seco ni que sea para pizarra blanca.",
+          "evidence": "",
+          "reason": "No se menciona que sea borrable en seco.",
           "status": "not_stated"
         },
         {
           "attributeId": "SOL-002.3",
-          "reason": "La oferta indica surtido.",
+          "evidence": "surtido",
+          "reason": "Indica colores surtidos.",
           "status": "match"
         }
       ]
@@ -74,17 +84,20 @@
       "checks": [
         {
           "attributeId": "SOL-003.0",
-          "reason": "La oferta dice 'Archivador palanca'.",
+          "evidence": "Archivador palanca",
+          "reason": "Es un archivador de palanca.",
           "status": "match"
         },
         {
           "attributeId": "SOL-003.1",
-          "reason": "La oferta indica lomo ancho.",
+          "evidence": "lomo ancho",
+          "reason": "Indica lomo ancho.",
           "status": "match"
         },
         {
           "attributeId": "SOL-003.2",
-          "reason": "La oferta indica oficio.",
+          "evidence": "oficio",
+          "reason": "Indica tamaño oficio.",
           "status": "match"
         }
       ]
@@ -95,12 +108,14 @@
       "checks": [
         {
           "attributeId": "SOL-004.0",
-          "reason": "La oferta dice 'Detergente industrial'.",
+          "evidence": "Detergente industrial",
+          "reason": "Indica detergente industrial.",
           "status": "match"
         },
         {
           "attributeId": "SOL-004.1",
-          "reason": "La oferta indica polvo.",
+          "evidence": "polvo",
+          "reason": "Indica que es en polvo.",
           "status": "match"
         }
       ]
@@ -111,17 +126,20 @@
       "checks": [
         {
           "attributeId": "SOL-001.0",
-          "reason": "La oferta dice 'Hojas bond tamaño A4', que es papel bond A4.",
+          "evidence": "Hojas bond tamaño A4",
+          "reason": "Indica hojas bond A4, que es papel bond.",
           "status": "match"
         },
         {
           "attributeId": "SOL-001.1",
-          "reason": "La oferta indica 75 g/m2.",
+          "evidence": "75 g/m2",
+          "reason": "El gramaje es 75 g/m².",
           "status": "match"
         },
         {
           "attributeId": "SOL-001.2",
-          "reason": "La oferta indica paquete de 500 hojas.",
+          "evidence": "paquete 500 hojas",
+          "reason": "Indica paquete de 500 hojas.",
           "status": "match"
         }
       ]
@@ -132,22 +150,26 @@
       "checks": [
         {
           "attributeId": "SOL-002.0",
-          "reason": "La oferta dice 'Plumón pizarra acrílica'.",
+          "evidence": "Plumón pizarra acrílica",
+          "reason": "Indica plumón para pizarra acrílica.",
           "status": "match"
         },
         {
           "attributeId": "SOL-002.1",
-          "reason": "La oferta indica gruesa (punta gruesa).",
+          "evidence": "gruesa",
+          "reason": "Indica punta gruesa.",
           "status": "match"
         },
         {
           "attributeId": "SOL-002.2",
-          "reason": "Es un plumón para pizarra acrílica, por definición es borrable en seco.",
+          "evidence": "Plumón pizarra acrílica",
+          "reason": "Un plumón para pizarra acrílica es borrable en seco por definición.",
           "status": "match"
         },
         {
           "attributeId": "SOL-002.3",
-          "reason": "La oferta indica colores surtidos.",
+          "evidence": "colores surtidos",
+          "reason": "Indica colores surtidos.",
           "status": "match"
         }
       ]
@@ -158,22 +180,26 @@
       "checks": [
         {
           "attributeId": "SOL-002.0",
-          "reason": "La oferta dice 'Plumón permanente', no para pizarra acrílica.",
+          "evidence": "Plumón permanente",
+          "reason": "Es un plumón permanente, no para pizarra acrílica.",
           "status": "contradicts"
         },
         {
           "attributeId": "SOL-002.1",
-          "reason": "La oferta indica punta gruesa.",
+          "evidence": "punta gruesa",
+          "reason": "Indica punta gruesa.",
           "status": "match"
         },
         {
           "attributeId": "SOL-002.2",
+          "evidence": "Plumón permanente",
           "reason": "Un plumón permanente no es borrable en seco.",
           "status": "contradicts"
         },
         {
           "attributeId": "SOL-002.3",
-          "reason": "La oferta indica surtido.",
+          "evidence": "surtido",
+          "reason": "Indica colores surtidos.",
           "status": "match"
         }
       ]
@@ -184,17 +210,20 @@
       "checks": [
         {
           "attributeId": "SOL-003.0",
-          "reason": "La oferta dice 'Archivador de palanca'.",
+          "evidence": "Archivador de palanca",
+          "reason": "Es un archivador de palanca.",
           "status": "match"
         },
         {
           "attributeId": "SOL-003.1",
-          "reason": "La oferta indica lomo ancho.",
+          "evidence": "lomo ancho",
+          "reason": "Indica lomo ancho.",
           "status": "match"
         },
         {
           "attributeId": "SOL-003.2",
-          "reason": "La oferta indica oficio.",
+          "evidence": "oficio",
+          "reason": "Indica tamaño oficio.",
           "status": "match"
         }
       ]
@@ -205,12 +234,14 @@
       "checks": [
         {
           "attributeId": "SOL-004.0",
-          "reason": "La oferta dice 'Detergente en polvo uso industrial'.",
+          "evidence": "uso industrial",
+          "reason": "Indica detergente de uso industrial.",
           "status": "match"
         },
         {
           "attributeId": "SOL-004.1",
-          "reason": "La oferta indica en polvo.",
+          "evidence": "en polvo",
+          "reason": "Indica que es en polvo.",
           "status": "match"
         }
       ]
@@ -221,17 +252,20 @@
       "checks": [
         {
           "attributeId": "SOL-001.0",
-          "reason": "La oferta dice 'Papel bond A4 75 g'.",
+          "evidence": "Papel bond A4",
+          "reason": "Indica papel bond A4.",
           "status": "match"
         },
         {
           "attributeId": "SOL-001.1",
-          "reason": "La oferta indica 75 g.",
+          "evidence": "75 g",
+          "reason": "El gramaje es 75 g/m².",
           "status": "match"
         },
         {
           "attributeId": "SOL-001.2",
-          "reason": "La oferta indica paquetes de 500 hojas cada uno.",
+          "evidence": "500 hojas cada paquete",
+          "reason": "Indica paquete de 500 hojas.",
           "status": "match"
         }
       ]
@@ -242,22 +276,26 @@
       "checks": [
         {
           "attributeId": "SOL-002.0",
-          "reason": "La oferta dice 'Plumones acrílicos', sin indicar que sean para pizarra acrílica.",
+          "evidence": "Plumones acrílicos",
+          "reason": "Dice plumones acrílicos, pero no especifica que sean para pizarra acrílica.",
           "status": "not_stated"
         },
         {
           "attributeId": "SOL-002.1",
-          "reason": "La oferta indica punta gruesa.",
+          "evidence": "punta gruesa",
+          "reason": "Indica punta gruesa.",
           "status": "match"
         },
         {
           "attributeId": "SOL-002.2",
-          "reason": "No se indica que sean borrables en seco ni para pizarra blanca.",
+          "evidence": "",
+          "reason": "No se menciona que sean borrables en seco.",
           "status": "not_stated"
         },
         {
           "attributeId": "SOL-002.3",
-          "reason": "La oferta indica colores surtidos.",
+          "evidence": "colores surtidos",
+          "reason": "Indica colores surtidos.",
           "status": "match"
         }
       ]
@@ -268,17 +306,20 @@
       "checks": [
         {
           "attributeId": "SOL-003.0",
-          "reason": "La oferta dice 'Archivadores de palanca'.",
+          "evidence": "Archivadores de palanca",
+          "reason": "Son archivadores de palanca.",
           "status": "match"
         },
         {
           "attributeId": "SOL-003.1",
-          "reason": "La oferta indica lomo ancho.",
+          "evidence": "lomo ancho",
+          "reason": "Indica lomo ancho.",
           "status": "match"
         },
         {
           "attributeId": "SOL-003.2",
-          "reason": "La oferta indica oficio.",
+          "evidence": "oficio",
+          "reason": "Indica tamaño oficio.",
           "status": "match"
         }
       ]
@@ -289,12 +330,14 @@
       "checks": [
         {
           "attributeId": "SOL-004.0",
-          "reason": "La oferta dice 'Detergente industrial en polvo'.",
+          "evidence": "Detergente industrial",
+          "reason": "Indica detergente industrial.",
           "status": "match"
         },
         {
           "attributeId": "SOL-004.1",
-          "reason": "La oferta indica en polvo.",
+          "evidence": "en polvo",
+          "reason": "Indica que es en polvo.",
           "status": "match"
         }
       ]

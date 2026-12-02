@@ -8,25 +8,32 @@ type Status = "match" | "contradicts" | "not_stated";
 type Judgment = {
   lineId: string;
   requestItemId: string;
-  checks: { attributeId: string; reason: string; status: Status }[];
+  checks: { attributeId: string; evidence: string; reason: string; status: Status }[];
 };
 
-/** A judgment for one line; every attribute of the item is a match unless overridden. */
+const line = (lineId: string) => caseQuoteLines.find((l) => l.lineId === lineId) as QuoteLine;
+
+/**
+ * A judgment for one line; every attribute of the item is a match unless overridden. Matches and
+ * contradictions cite the line's quote text as evidence; not_stated cites nothing.
+ */
 function judge(lineId: string, itemId: string, overrides: Record<number, Status> = {}): Judgment {
   const item = request.find((i) => i.id === itemId);
   const attributes = item ? requestAttributes(item) : [];
   return {
     lineId,
     requestItemId: itemId,
-    checks: attributes.map((a, k) => ({
-      attributeId: a.id,
-      reason: `motivo ${k}`,
-      status: overrides[k] ?? "match",
-    })),
+    checks: attributes.map((a, k) => {
+      const status = overrides[k] ?? "match";
+      return {
+        attributeId: a.id,
+        evidence: status === "not_stated" ? "" : line(lineId).sourceText,
+        reason: `motivo ${k}`,
+        status,
+      };
+    }),
   };
 }
-
-const line = (lineId: string) => caseQuoteLines.find((l) => l.lineId === lineId) as QuoteLine;
 const run = (answers: Record<string, unknown>, lines: QuoteLine[] = caseQuoteLines) =>
   matchProducts(fixtureCall(answers), { request, lines });
 const one = async (judgment: Judgment | { matches: Judgment[] }, lineId: string) => {
@@ -60,6 +67,26 @@ describe("matchProducts", () => {
     );
     expect(contradicts.verdict).toBe("reject");
     expect(contradicts.reason).toMatch(/Punta gruesa/);
+  });
+
+  it("treats a match whose evidence is not in the quote text as not stated", async () => {
+    const invented = judge("B-1", "SOL-002");
+    invented.checks[2].evidence = "borrable en seco"; // not written on B's line
+    const result = await one(invented, "B-1");
+    expect(result.verdict).toBe("doubtful");
+    expect(result.reason).toMatch(/borrable en seco/);
+  });
+
+  it("does not let an invented quote reject a line either", async () => {
+    const invented = judge("B-1", "SOL-002", { 1: "contradicts" });
+    invented.checks[1].evidence = "punta fina";
+    expect((await one(invented, "B-1")).verdict).toBe("doubtful");
+  });
+
+  it("finds the evidence regardless of case, accents and spaces", async () => {
+    const loose = judge("B-1", "SOL-002");
+    loose.checks[0].evidence = "PLUMON   pizarra ACRÍLICA";
+    expect((await one(loose, "B-1")).verdict).toBe("accept");
   });
 
   it("treats an attribute the model did not check as not stated", async () => {

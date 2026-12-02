@@ -23,7 +23,7 @@
     {
       "segmentId": "L9",
       "offer": {
-        "description": "Papel bond A4 75 g, caja de 10 paquetes de 500 hojas cada uno",
+        "description": "Papel bond A4 75 g, caja de 10 paquetes (500 hojas cada paquete)",
         "supplierSku": null,
         "requestItemId": "SOL-001",
         "baseUnit": "paquete",
@@ -51,7 +51,7 @@
     {
       "segmentId": "L11",
       "offer": {
-        "description": "Archivador de palanca oficio lomo ancho",
+        "description": "Archivadores de palanca oficio lomo ancho",
         "supplierSku": null,
         "requestItemId": "SOL-003",
         "baseUnit": "unidad",
