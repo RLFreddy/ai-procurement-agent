@@ -4,7 +4,7 @@ import { checkGrounding, numbersIn } from "@/agent/grounding";
 import { caseQuoteLines } from "../fixtures/quote-lines";
 import { quoteLine } from "../helpers/quote-line";
 
-const raw = {
+const raw: Record<string, string> = {
   A: readFileSync(new URL("../../data/cotizacion_proveedor_A.csv", import.meta.url), "utf8"),
   B: readFileSync(new URL("../../data/cotizacion_proveedor_B.csv", import.meta.url), "utf8"),
   C: readFileSync(new URL("../../data/cotizacion_proveedor_C.txt", import.meta.url), "utf8"),

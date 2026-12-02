@@ -2,7 +2,7 @@
 //   pnpm record-fixtures      → one run; saves raw model outputs to test/fixtures/llm/ (used by tests)
 //   pnpm eval                 → one run, nothing saved; exits 1 if the totals are not the golden ones
 //   pnpm eval --runs 10       → repeats the run and reports how often it is right and what changed
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { type AnalysisResult, runAnalysis } from "../src/agent/run-analysis";
 import { createStructuredCall, type StructuredCall } from "../src/agent/structured-call";
 import { formatPen } from "../src/domain/money";
@@ -42,6 +42,7 @@ async function runOnce(): Promise<Run> {
   const started = Date.now();
   const result = await runAnalysis({
     call,
+    listData: async () => readdirSync("data"),
     readData: async (file) => readFileSync(`data/${file}`, "utf8"),
   });
   return { result, recorded, seconds: (Date.now() - started) / 1000 };

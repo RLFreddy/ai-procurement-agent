@@ -1,7 +1,7 @@
 // `pnpm seed:demo`: saves one analysis built from the recorded model answers in
 // test/fixtures/llm/, so the app can be explored without an API key. The run is labeled
 // "recorded-fixtures" in the UI. Postgres must be reachable (run `pnpm dev` in another terminal).
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { PROMPT_VERSION } from "../src/agent/prompts";
 import { runAnalysis } from "../src/agent/run-analysis";
 import type { StructuredCall } from "../src/agent/structured-call";
@@ -20,6 +20,7 @@ const { db, close } = createDb(url);
 try {
   const { inputHash, orders, ...result } = await runAnalysis({
     call: recordedCall,
+    listData: async () => readdirSync("data"),
     readData: async (file) => readFileSync(`data/${file}`, "utf8"),
   });
   await saveRun(

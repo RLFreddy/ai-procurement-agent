@@ -50,7 +50,10 @@ const SupplierRowSchema = z.object({
 });
 
 export function parseSuppliers(csv: string): Supplier[] {
+  const seen = new Set<string>();
   return readRows(csv).map((row, index) => {
+    if (seen.has(row.id)) throw new Error(`Proveedores, ${row.id}: código repetido.`);
+    seen.add(row.id);
     const parsed = SupplierRowSchema.safeParse(row);
     if (!parsed.success) {
       const name = row.id || `fila ${index + 2}`;

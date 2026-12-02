@@ -4,7 +4,7 @@ import type { Verdict } from "@/domain/types";
 export const strings = {
   appTitle: "Agente de compras",
   appSubtitle:
-    "Lee las tres cotizaciones, propone la compra de menor costo y prepara una orden por proveedor. Ninguna orden sale sin aprobación humana.",
+    "Lee las cotizaciones de los proveedores, propone la compra de menor costo y prepara una orden por proveedor. Ninguna orden sale sin aprobación humana.",
   footer: {
     builtBy: "🛒 Hecho por",
     author: "RLFreddy",
@@ -20,10 +20,22 @@ export const strings = {
     model: "Modelo",
     empty: "Aún no hay análisis. Ejecuta el primero para ver la propuesta.",
     loading: "Cargando el último análisis…",
-    warningsTitle: "Líneas descartadas al leer las cotizaciones",
+    warningsTitle: "Avisos al leer las cotizaciones",
+  },
+  inputs: {
+    title: "1. Archivos leídos",
+    description:
+      "Los archivos de data/ que entraron al análisis. Cada proveedor de la lista aporta su cotización.",
+    kind: (kind: "request" | "suppliers" | "quote", supplierName?: string) => {
+      if (kind === "request") return "Solicitud de compra";
+      if (kind === "suppliers") return "Lista de proveedores";
+      return `Cotización de ${supplierName ?? "proveedor"}`;
+    },
+    lines: (n: number) => (n === 1 ? "1 línea" : `${n} líneas`),
+    show: "Ver contenido",
   },
   offers: {
-    title: "1. Ofertas normalizadas",
+    title: "2. Ofertas normalizadas",
     description:
       "Cada línea leída de las cotizaciones, llevada a la unidad pedida y sin IGV. Solo se compran las equivalentes.",
     supplier: "Proveedor",
@@ -49,14 +61,14 @@ export const strings = {
     doubtful: "Dudoso",
   } satisfies Record<Verdict, string>,
   proposal: {
-    title: "2. Propuesta de compra",
+    title: "3. Propuesta de compra",
     description: "Compra de menor costo que cubre lo pedido, calculada por código, no por la IA.",
     uncovered: (n: number, unit: string) => `No cubierto: faltan ${n} ${unit}`,
     covered: "Cubierto",
     itemTotal: "Costo sin IGV",
   },
   orders: {
-    title: (count: number) => `3. Órdenes de compra (${count})`,
+    title: (count: number) => `4. Órdenes de compra (${count})`,
     description:
       "Una orden por proveedor. El IGV (18 %) se calcula una vez sobre el subtotal de cada orden.",
     none: "No hay órdenes: ninguna oferta válida cubre lo pedido.",

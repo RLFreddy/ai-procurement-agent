@@ -3,7 +3,10 @@ import { z } from "zod";
 export const UnitSchema = z.enum(["paquete", "unidad", "kg"]);
 export type Unit = z.infer<typeof UnitSchema>;
 
-export const SupplierIdSchema = z.enum(["A", "B", "C"]);
+/** A short supplier code ("A", "P01"). It comes from proveedores.csv, not from the code. */
+export const SupplierIdSchema = z
+  .string()
+  .regex(/^[A-Z0-9]{1,8}$/, "debe ser un código corto en mayúsculas, como A o P01");
 export type SupplierId = z.infer<typeof SupplierIdSchema>;
 
 export type RequestItem = {

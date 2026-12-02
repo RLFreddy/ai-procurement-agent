@@ -44,4 +44,19 @@ describe("parseSuppliers", () => {
     });
     expect(suppliers.map((s) => s.deliveryHours)).toEqual([72, 24, 48]);
   });
+
+  const header = "id,razon_social,contacto,correo,plazo_entrega,forma_pago\n";
+  const row = (id: string) => `${id},Empresa ${id},Ana,ana@empresa.example.com,24 horas,Contado\n`;
+
+  it("accepts any short supplier code, not only A, B and C", () => {
+    expect(parseSuppliers(header + row("D") + row("P01")).map((s) => s.id)).toEqual(["D", "P01"]);
+  });
+
+  it("rejects a supplier code that is not a short code", () => {
+    expect(() => parseSuppliers(header + row("../x"))).toThrow(/Proveedores/);
+  });
+
+  it("rejects two suppliers with the same code", () => {
+    expect(() => parseSuppliers(header + row("A") + row("A"))).toThrow(/A.*repetido/);
+  });
 });

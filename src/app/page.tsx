@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import { Suspense } from "react";
 import type { AnalysisResult } from "@/agent/run-analysis";
+import { InputFiles } from "@/components/input-files";
 import { OffersTable } from "@/components/offers-table";
 import { OrderCard } from "@/components/order-card";
 import { Proposal } from "@/components/proposal";
@@ -9,7 +10,9 @@ import { db } from "@/db/client";
 import { getLatestRun } from "@/db/queries";
 import { formatDateTime, strings } from "@/ui/strings";
 
-type StoredResult = Omit<AnalysisResult, "inputHash" | "orders">;
+type StoredResult = Omit<AnalysisResult, "inputHash" | "orders" | "inputs"> & {
+  inputs?: AnalysisResult["inputs"];
+};
 
 function Section(props: { title: string; description: string; children: React.ReactNode }) {
   return (
@@ -47,6 +50,13 @@ async function LatestRun() {
             ))}
           </ul>
         </div>
+      )}
+
+      {/* Runs stored before input files were recorded have none to show. */}
+      {result.inputs && (
+        <Section title={strings.inputs.title} description={strings.inputs.description}>
+          <InputFiles inputs={result.inputs} suppliers={result.suppliers} />
+        </Section>
       )}
 
       <Section title={strings.offers.title} description={strings.offers.description}>
