@@ -86,7 +86,7 @@ No se compran, a propósito:
 ## Pruebas y verificaciones
 
 ```bash
-pnpm test        # 97 pruebas: dominio, agente (respuestas grabadas del LLM), base de datos, acciones
+pnpm test        # 104 pruebas: dominio, agente (respuestas grabadas del LLM), base de datos, acciones
 pnpm lint        # Biome
 pnpm typecheck
 pnpm build

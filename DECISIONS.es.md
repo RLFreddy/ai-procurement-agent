@@ -67,15 +67,19 @@ Donde los datos no son claros, estos son los supuestos:
   una línea con precio marcada como no oferta) se vuelve a pedir con el problema, como máximo dos
   veces, y si sigue fallando se muestra como advertencia. Un glosario pequeño (bond, resma, plumón
   de pizarra, y lo que _no_ lo es: permanente, de pintura, doméstico) se añade como dato cuando
-  aparecen sus palabras. Cada comprobación de atributo debe citar las palabras del proveedor; una
-  cita que no está en el texto cuenta como «no lo indica», así el modelo no puede rellenar un hueco
-  ni inventar una contradicción. `pnpm eval --runs N` lo mide: la
+  aparecen sus palabras. Cada comprobación de atributo debe citar las palabras del proveedor:
+  palabras completas con al menos una letra (un número suelto puede ser la columna de precio o de
+  stock) y, para un «cumple», el número del atributo («75», «500»). Una cita que no pasa cuenta como
+  «no lo indica». Esto hace más difícil rellenar un hueco, no imposible: la cita puede ser la
+  correcta y estar mal interpretada. `pnpm eval --runs N` lo mide: la
   primera versión (una respuesta libre por cotización, razonamiento encendido) acertaba en unas 2
   de 5 corridas con 19 000 tokens de salida y 47 s; la actual acertó en 25 de 25 con unos 4 000
   tokens de salida y 10 s. `pnpm eval:matching` prueba solo al juez con 31 ofertas escritas a mano
   que cambian un detalle (gramaje, punta, tamaño, doméstico en vez de industrial, instrucciones
-  inyectadas en el texto). En 3 corridas: 0 aceptaciones falsas de 72 ofertas que no se deben
-  comprar (cota superior al 95 %: 5 %) y 4 ofertas válidas marcadas `doubtful`, el lado seguro.
+  inyectadas en el texto). En 3 corridas, ninguna de las 24 ofertas que no se deben comprar fue
+  aceptada (cota superior al 95 %: 14 %, contando cada oferta una vez porque las corridas repetidas
+  no son independientes) y 4 de 21 respuestas válidas salieron `doubtful`, el lado seguro. El eval
+  supone que la lectura fue correcta.
   Encontró una aceptación falsa (detergente doméstico aceptado como industrial), ya corregida.
 - **Al construirlo:** Claude Code ayudó con el diseño, el plan, el código y la revisión. Todo se
   comprobó contra los datos de ejemplo. Correcciones notables (registro completo, en inglés:
@@ -91,6 +95,10 @@ Donde los datos no son claros, estos son los supuestos:
 - Sin login: quien aprueba escribe su nombre. Un sistema real necesita autenticación y roles.
 - Una sola moneda (PEN) y una sola tasa de impuesto.
 - Los archivos de entrada están fijos en `data/`; no hay carga de archivos.
+- El juez ve una línea de la cotización a la vez. La cabecera de un CSV, un título encima de una
+  lista en un correo o un producto partido en dos líneas no se le muestran; esa línea termina como
+  `doubtful`, `reject` o advertencia. Enviar la cabecera o las líneas vecinas como contexto es el
+  siguiente paso.
 - El modelo aún puede equivocarse al juzgar si dos productos son equivalentes. El eval acota ese
   error pero no lo descarta; por eso las líneas `doubtful` nunca se compran y cada orden espera a
   una persona.

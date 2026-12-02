@@ -61,14 +61,17 @@ Where the data is unclear, these are the assumptions:
   numbers not in the text, a priced line marked as no offer) is asked again with the problem, at
   most twice, then shown as a warning. A small glossary (bond, resma, whiteboard marker, and what
   is _not_ one: permanent, paint, household) is added as data when its words appear. Each attribute
-  check must quote the supplier's own words; a quote that is not in the text counts as not stated,
-  so the model cannot fill a gap or invent a contradiction. `pnpm eval --runs N` measures it: the first version (one free
+  check must quote the supplier's own words: whole words with at least one letter (a bare number
+  may be the price or stock column) and, for a match, the attribute's number ("75", "500"). A quote
+  that fails counts as not stated. This makes filling a gap harder, not impossible: the quote can
+  still be the right words read the wrong way. `pnpm eval --runs N` measures it: the first version (one free
   answer per quote, reasoning on) was right in about 2 of 5 runs with 19,000 output tokens and
   47 s; the current one was right in 25 of 25 with about 4,000 output tokens and 10 s.
   `pnpm eval:matching` tests the judge alone on 31 hand-written offers that each change one detail
   (weight, tip, size, household instead of industrial, prompt injection in the text). Over 3 runs:
-  0 false accepts out of 72 offers that should not be bought (95 % upper bound 5 %), and 4 valid
-  offers marked `doubtful`, the safe side. It found one false accept (household detergent accepted
+  none of the 24 offers that should not be bought was accepted in any run (95 % upper bound 14 %,
+  counting each offer once because repeated runs are not independent), and 4 of 21 valid answers
+  were `doubtful`, the safe side. The eval assumes the reading step was right. It found one false accept (household detergent accepted
   as industrial), now fixed.
 - **While building:** Claude Code helped with design, plan, code and review. Everything was
   checked against the sample data. Notable corrections ([full log](docs/ai-log.md)): it kept
@@ -83,6 +86,9 @@ Where the data is unclear, these are the assumptions:
 - No login: the approver types a name. A real system needs authentication and roles.
 - One currency (PEN) and one tax rate.
 - The input files are fixed in `data/`; there is no upload.
+- The judge sees one quote line at a time. A CSV header, an email heading above a list, or a
+  product split across two lines is not shown with it; such a line ends up `doubtful`, `reject` or
+  a warning. Sending the header or neighbouring lines as context is the next step.
 - The model can still misjudge whether two products are equivalent. The eval bounds that error
   but cannot rule it out; that is why `doubtful` lines are never bought and every order waits for a
   person.
