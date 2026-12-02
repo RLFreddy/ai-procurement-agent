@@ -32,7 +32,7 @@ _Leer en español: [DECISIONS.es.md](DECISIONS.es.md)_
 - **In the product:** the model reads the quotes and judges equivalence, at temperature 0 with a
   strict JSON schema; a line that fails a check is asked again, at most twice. `pnpm eval` runs
   the real model on the sample files: 25 of 25 runs gave the expected orders. `pnpm eval:matching`
-  tests the judge on 31 offers that each change one detail: no offer that should not be bought was
+  tests the judge on 68 offers that each change one detail: no offer that should not be bought was
   accepted.
 - **While building:** Claude Code for design, code and review. I checked each result against the
   data and corrected it when it was wrong ([log](docs/ai-log.md)). Main corrections: the first

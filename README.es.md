@@ -86,12 +86,12 @@ No se compran, a propósito:
 ## Pruebas y verificaciones
 
 ```bash
-pnpm test        # 104 pruebas: dominio, agente (respuestas grabadas del LLM), base de datos, acciones
+pnpm test        # 116 pruebas: dominio, agente (respuestas grabadas del LLM), base de datos, acciones
 pnpm lint        # Biome
 pnpm typecheck
 pnpm build
 pnpm eval        # opcional: corre el modelo real y comprueba los totales de arriba (requiere clave)
-pnpm eval:matching   # opcional: prueba al juez de equivalencia con 31 ofertas que cambian un detalle
+pnpm eval:matching   # opcional: prueba al juez de equivalencia con 68 ofertas que cambian un detalle
 ```
 
 Las pruebas nunca llaman al LLM. Las de base de datos corren contra un Postgres real (embebido en

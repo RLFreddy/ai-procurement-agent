@@ -41,5 +41,10 @@ describe("glossaryFor", () => {
     expect(glossaryFor(["Plumón permanente"]).join(" ")).toMatch(/permanent.*not dry-erase/i);
     expect(glossaryFor(["Detergente limpieza doméstica"]).join(" ")).toMatch(/household/);
     expect(glossaryFor(["Marcador de pintura acrílica"]).join(" ")).toMatch(/paint marker/i);
+    expect(glossaryFor(["Plumón indeleble"]).join(" ")).toMatch(/indeleble.*not dry-erase/i);
+  });
+
+  it("says a ream is a pack of 500 sheets", () => {
+    expect(glossaryFor(["Resma de papel"]).join(" ")).toMatch(/pack of 500 sheets/);
   });
 });

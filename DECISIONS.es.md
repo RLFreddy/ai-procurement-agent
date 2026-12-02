@@ -33,7 +33,7 @@ _Read in English: [DECISIONS.md](DECISIONS.md)_
 - **En el producto:** el modelo lee las cotizaciones y juzga la equivalencia, con temperatura 0 y
   un esquema JSON estricto; una línea que falla una comprobación se vuelve a pedir, como máximo dos
   veces. `pnpm eval` corre el modelo real con los archivos de ejemplo: 25 de 25 corridas dieron
-  las órdenes esperadas. `pnpm eval:matching` prueba al juez con 31 ofertas que cambian un detalle:
+  las órdenes esperadas. `pnpm eval:matching` prueba al juez con 68 ofertas que cambian un detalle:
   ninguna oferta que no se debe comprar fue aceptada.
 - **Al construirlo:** Claude Code para el diseño, el código y la revisión. Comprobé cada resultado
   contra los datos y lo corregí cuando estaba mal ([registro, en inglés](docs/ai-log.md)).

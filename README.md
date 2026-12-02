@@ -84,12 +84,12 @@ Not bought, on purpose:
 ## Tests and checks
 
 ```bash
-pnpm test        # 104 tests: domain, agent (recorded LLM answers), database, actions
+pnpm test        # 116 tests: domain, agent (recorded LLM answers), database, actions
 pnpm lint        # Biome
 pnpm typecheck
 pnpm build
 pnpm eval        # optional: runs the real model and checks the totals above (needs a key)
-pnpm eval:matching   # optional: tests the equivalence judge on 31 single-change offers
+pnpm eval:matching   # optional: tests the equivalence judge on 68 single-change offers
 ```
 
 Tests never call the LLM. Database tests run against a real Postgres (embedded locally, a service

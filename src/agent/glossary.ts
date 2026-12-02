@@ -18,8 +18,8 @@ export const GLOSSARY: { terms: string[]; note: string }[] = [
       '"Acrílico" alone, without saying it is for a whiteboard, does not say it is a whiteboard marker.',
   },
   {
-    terms: ["permanente"],
-    note: 'A permanent marker ("permanente") is not dry-erase and is not a whiteboard marker.',
+    terms: ["permanente", "indeleble"],
+    note: 'A permanent marker ("permanente", "indeleble") is not dry-erase and is not a whiteboard marker.',
   },
   {
     terms: ["pintura", "paint"],
@@ -35,7 +35,7 @@ export const GLOSSARY: { terms: string[]; note: string }[] = [
   },
   {
     terms: ["resma"],
-    note: 'A "resma" of paper is 500 sheets.',
+    note: 'A "resma" of paper is a pack of 500 sheets.',
   },
 ];
 

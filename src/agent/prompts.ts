@@ -6,7 +6,7 @@ import { glossaryFor } from "./glossary";
 import type { Segment } from "./segments";
 
 /** Bump when a prompt or schema changes; it is part of the cache key and saved with each run. */
-export const PROMPT_VERSION = "2026-12-01.6";
+export const PROMPT_VERSION = "2026-12-02.1";
 
 // Schemas sent to the model. Ids are enums built from the input, so the model can only name
 // lines and items that exist. No numeric limits here: strict JSON schema support varies by
