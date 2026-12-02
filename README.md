@@ -1,5 +1,10 @@
 # AI Procurement Agent
 
+[![CI](https://github.com/RLFreddy/ai-procurement-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/RLFreddy/ai-procurement-agent/actions/workflows/ci.yml)
+[![Node.js 26](https://img.shields.io/badge/node-26-5FA04E?logo=nodedotjs&logoColor=white)](#quick-start)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![by](https://img.shields.io/badge/by-RLFreddy-gray?logo=github)](https://github.com/RLFreddy)
+
 An AI agent reads three supplier quotes, code picks the cheapest valid purchase, and a person
 approves each purchase order before it counts.
 
@@ -119,3 +124,11 @@ Drizzle ORM · PostgreSQL 18 · Tailwind CSS 4 · shadcn/ui · Vitest · Biome �
 
 All data in this repository is fictitious. No API keys are committed: the key lives in `.env`,
 which git ignores.
+
+## License
+
+[MIT](LICENSE).
+
+---
+
+Built by [RLFreddy](https://github.com/RLFreddy)

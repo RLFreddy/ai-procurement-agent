@@ -5,6 +5,13 @@ export const strings = {
   appTitle: "Agente de compras",
   appSubtitle:
     "Lee las tres cotizaciones, propone la compra de menor costo y prepara una orden por proveedor. Ninguna orden sale sin aprobación humana.",
+  footer: {
+    builtBy: "🛒 Hecho por",
+    author: "RLFreddy",
+    authorUrl: "https://github.com/RLFreddy",
+    source: "Código en GitHub",
+    sourceUrl: "https://github.com/RLFreddy/ai-procurement-agent",
+  },
   run: {
     button: "Ejecutar análisis",
     running: "Analizando cotizaciones…",

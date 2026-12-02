@@ -90,6 +90,16 @@ export default function Home() {
       <Suspense fallback={<p className="text-sm text-muted-foreground">{strings.run.loading}</p>}>
         <LatestRun />
       </Suspense>
+      <footer className="border-t pt-4 text-xs text-muted-foreground">
+        {strings.footer.builtBy}{" "}
+        <a className="underline-offset-4 hover:underline" href={strings.footer.authorUrl}>
+          {strings.footer.author}
+        </a>
+        {" · "}
+        <a className="underline-offset-4 hover:underline" href={strings.footer.sourceUrl}>
+          {strings.footer.source}
+        </a>
+      </footer>
     </main>
   );
 }

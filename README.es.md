@@ -1,5 +1,10 @@
 # Agente de compras con IA
 
+[![CI](https://github.com/RLFreddy/ai-procurement-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/RLFreddy/ai-procurement-agent/actions/workflows/ci.yml)
+[![Node.js 26](https://img.shields.io/badge/node-26-5FA04E?logo=nodedotjs&logoColor=white)](#inicio-rápido)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![by](https://img.shields.io/badge/by-RLFreddy-gray?logo=github)](https://github.com/RLFreddy)
+
 Un agente de IA lee tres cotizaciones de proveedores, el código elige la compra válida más barata
 y una persona aprueba cada orden de compra antes de que cuente.
 
@@ -122,3 +127,11 @@ Drizzle ORM · PostgreSQL 18 · Tailwind CSS 4 · shadcn/ui · Vitest · Biome �
 
 Todos los datos de este repositorio son ficticios. No se sube ninguna clave de API: la clave vive
 en `.env`, que git ignora.
+
+## Licencia
+
+[MIT](LICENSE).
+
+---
+
+Hecho por [RLFreddy](https://github.com/RLFreddy)
