@@ -122,7 +122,7 @@ src/app/         Next.js pages and server actions
 src/components/  UI components (shadcn on Base UI)
 src/ui/          Spanish UI strings
 drizzle/         SQL migrations (including the approvals immutability trigger)
-scripts/         dev wrapper, migrations, fixture recording, demo seed
+scripts/         dev wrapper, migrations, database reset, fixture recording, demo seed
 test/            Vitest tests and fixtures
 docs/            AI-usage log
 ```

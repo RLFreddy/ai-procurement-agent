@@ -125,7 +125,7 @@ src/app/         páginas y server actions de Next.js
 src/components/  componentes de interfaz (shadcn sobre Base UI)
 src/ui/          textos de la interfaz en español
 drizzle/         migraciones SQL (incluido el trigger que hace inmutables las aprobaciones)
-scripts/         arranque de desarrollo, migraciones, grabación de fixtures, datos de demo
+scripts/         arranque de desarrollo, migraciones, reinicio de la base, grabación de fixtures, datos de demo
 test/            pruebas de Vitest y fixtures
 docs/            registro de uso de IA (en inglés)
 ```
