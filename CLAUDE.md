@@ -10,7 +10,10 @@ drafts one purchase order per supplier, and a person approves each order.
 - `mise install` — Node 26.14.0, pnpm 12.25.1, TypeScript 7.0.2
 - `pnpm dev` — starts local Postgres if needed, then Next.js
 - `pnpm test` / `pnpm lint` / `pnpm typecheck` / `pnpm build`
+- `pnpm check` — lint, typecheck, test and build in order (what CI runs)
 - `pnpm format` — Biome auto-fix
+- `pnpm db:reset` — empty the local database (runs, orders, approvals, LLM cache)
+- `pnpm db:studio` — Drizzle Studio to browse the tables
 
 ## Rules
 

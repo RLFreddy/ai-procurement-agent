@@ -56,6 +56,10 @@ en cada orden, pulsa **Aprobar** o **Rechazar** y escribe tu nombre.
 
 Si el puerto 3000 está ocupado: `pnpm dev --port 3100`.
 
+Para empezar de cero, `pnpm db:reset` borra todos los análisis, órdenes, aprobaciones y respuestas
+guardadas del modelo de la base local (funciona con la app abierta; recarga la página).
+`pnpm db:studio` abre Drizzle Studio para ver las tablas.
+
 Para analizar otros archivos, arrastra archivos `.csv` o `.txt` a la página antes de ejecutar. Un
 archivo reemplaza al de ejemplo con el mismo nombre. Para agregar un proveedor, carga su cotización
 como `cotizacion_proveedor_<CÓDIGO>.csv` o `.txt` (en cualquier formato) y un `proveedores.csv` que
@@ -96,6 +100,7 @@ No se compran, a propósito:
 ## Pruebas y verificaciones
 
 ```bash
+pnpm check       # las cuatro de abajo, en orden (lo que corre la CI)
 pnpm test        # 151 pruebas: dominio, agente (respuestas grabadas del LLM), base de datos, acciones
 pnpm lint        # Biome
 pnpm typecheck

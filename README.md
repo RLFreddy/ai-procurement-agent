@@ -55,6 +55,10 @@ No key? `pnpm seed:demo` stores a run built from the recorded model answers in
 
 If port 3000 is busy: `pnpm dev --port 3100`.
 
+To start over, `pnpm db:reset` deletes every analysis, order, approval and cached model answer in
+the local database (it works while the app runs; refresh the page). `pnpm db:studio` opens Drizzle
+Studio to browse the tables.
+
 To analyse other files, drag `.csv` or `.txt` files onto the page before running. A file replaces
 the sample with the same name. To add a supplier, load its quote as
 `cotizacion_proveedor_<CODE>.csv` or `.txt` (any layout) and a `proveedores.csv` that lists it.
@@ -93,6 +97,7 @@ Not bought, on purpose:
 ## Tests and checks
 
 ```bash
+pnpm check       # all four below, in order (what CI runs)
 pnpm test        # 151 tests: domain, agent (recorded LLM answers), database, actions
 pnpm lint        # Biome
 pnpm typecheck
